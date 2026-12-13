@@ -9,7 +9,6 @@
   --color-green: #1f3a2b;
   --color-green-deep: #162a1f;
   --color-gold: #c49a4a;
-  --color-gold-muted: #8a7a4e;
   --color-ink: #1c1a17;
   --color-muted: #5c574d;
   --color-faint: #a9a294;
@@ -62,18 +61,6 @@
   text-transform: uppercase;
   font-weight: 600;
   color: var(--color-green);
-}
-@utility eyebrow-gold {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--color-gold);
-}
-@utility kicker {
-  font-family: var(--font-script);
-  color: var(--color-gold);
-  font-size: 32px;
 }
 @utility micro {
   font-size: 11px;

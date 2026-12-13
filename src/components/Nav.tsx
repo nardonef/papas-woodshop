@@ -16,9 +16,6 @@ export function Nav({ onHero = false }: { onHero?: boolean }) {
       <div className="px-page flex items-center justify-between gap-4 py-[22px]">
         <Link href="/" className="flex flex-col leading-none">
           <span className="font-serif text-[19px] font-semibold tracking-[.06em] sm:text-[22px]">PAPA&apos;S WOODSHOP</span>
-          <span className={`mt-1.5 text-[10px] tracking-[.22em] ${onHero ? "text-gold" : "text-gold-muted"}`}>
-            HANDCRAFTED FURNITURE
-          </span>
         </Link>
         <nav className="hidden gap-[clamp(16px,3vw,36px)] text-[13px] font-medium uppercase tracking-[.1em] nav:flex">
           {navLinks.map(([href, label]) => (

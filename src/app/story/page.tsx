@@ -37,7 +37,7 @@ export default function StoryPage() {
       <main>
         <section className="grid min-h-[70vh] grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]">
           <div className="flex flex-col justify-center gap-[22px] px-[clamp(20px,5vw,64px)] py-[clamp(48px,7vw,96px)]">
-            <div className="kicker">About Papa</div>
+            <div className="eyebrow">About Papa</div>
             <h1 className="font-serif text-[clamp(40px,4.8vw,64px)] leading-[1.02] font-medium tracking-[-.01em]">
               He builds tables the way his grandfather&apos;s generation did, because it still works.
             </h1>
@@ -62,18 +62,12 @@ export default function StoryPage() {
         <section className="px-page bg-green-deep py-[clamp(56px,7vw,96px)] text-cream">
           <div className="mx-auto max-w-[1200px]">
             <div className="mb-12 max-w-[680px]">
-              <div className="eyebrow-gold mb-3">The process</div>
-              <h2 className="mb-3.5 font-serif text-[clamp(32px,4vw,48px)] leading-[1.08] font-medium">From an old barn to your dining room</h2>
-              <p className="text-base leading-[1.6] text-line">
-                There&apos;s no shortcut in any of this. Each step takes the time it takes, and that&apos;s most of why the tables come
-                out the way they do.
-              </p>
+              <h2 className="font-serif text-[clamp(32px,4vw,48px)] leading-[1.08] font-medium">From an old barn to your dining room</h2>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-0.5 bg-cream/12">
               {process.map((p, i) => (
                 <div key={p.title} className={`flex flex-col gap-3.5 bg-green-deep py-8 ${i === 0 ? "pr-7" : i === 3 ? "pl-7" : "px-7"}`}>
                   <Photo src={p.photo} alt={p.title} position={p.position} sizes="(max-width: 900px) 100vw, 300px" className="aspect-[4/3]" />
-                  <div className="font-serif text-[40px] leading-none text-gold">0{i + 1}</div>
                   <h3 className="font-serif text-2xl font-medium">{p.title}</h3>
                   <p className="text-[15px] leading-[1.6] text-line">{p.copy}</p>
                 </div>
@@ -100,8 +94,7 @@ export default function StoryPage() {
         </section>
 
         <section className="px-page bg-cream-2 py-[clamp(48px,6vw,72px)] text-center">
-          <div className="kicker">Have a room in mind?</div>
-          <h2 className="mt-1.5 mb-6 font-serif text-[clamp(28px,3.5vw,40px)] leading-[1.1] font-medium">Tell Papa how many you seat. He&apos;ll take it from there.</h2>
+          <h2 className="mb-6 font-serif text-[clamp(28px,3.5vw,40px)] leading-[1.1] font-medium">Tell Papa how many you seat. He&apos;ll take it from there.</h2>
           <Button href="/contact" variant="green" className="!px-[30px] !py-4">Start a commission</Button>
         </section>
       </main>

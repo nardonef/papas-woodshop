@@ -55,7 +55,7 @@ export default function TablesPage() {
     <>
       <Nav />
       <main>
-        <PageHeader kicker="The tables" title="Ready now, or built for your room">
+        <PageHeader title="Ready now, or built for your room">
           A finished table is occasionally available for pickup. Everything else is built to order in one of three styles, sized
           to your space.
         </PageHeader>
@@ -99,7 +99,6 @@ export default function TablesPage() {
         <section className="px-page py-section bg-cream-2">
           <div className="mx-auto max-w-[1200px]">
             <div className="mb-11 max-w-[640px]">
-              <div className="eyebrow mb-3">Built to order</div>
               <h2 className="h2 mb-3.5">Three styles, any size</h2>
               <p className="text-base leading-[1.6] text-muted">
                 Pick a base, tell Papa how many you seat and how much room you have. Lead time is usually 6 to 10 weeks depending

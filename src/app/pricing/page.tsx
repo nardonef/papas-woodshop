@@ -39,7 +39,7 @@ export default function PricingPage() {
     <>
       <Nav />
       <main>
-        <PageHeader kicker="Ordering" title="How a commission works">
+        <PageHeader title="How a commission works">
           Every table is quoted individually because the size, base, and the boards on hand all move the number. Quotes are free
           and usually same-day.
         </PageHeader>
@@ -67,7 +67,6 @@ export default function PricingPage() {
         <section className="px-page py-section bg-cream-2">
           <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-[clamp(32px,5vw,72px)]">
             <div>
-              <div className="eyebrow mb-3">Questions</div>
               <h2 className="h2 mb-4">Delivery, lead time, care</h2>
               <p className="text-base leading-[1.6] text-muted">
                 Anything not answered here,{" "}
@@ -91,8 +90,7 @@ export default function PricingPage() {
         {site.showTestimonials && (
           <section className="px-page py-section mx-auto max-w-[1200px]">
             <div className="mb-10 text-center">
-              <div className="font-script text-[30px] text-gold">From the families</div>
-              <h2 className="h2-sm mt-1">What owners say</h2>
+              <h2 className="h2-sm">What owners say</h2>
               <div className="mt-2.5 font-mono text-xs text-faint">sample quotes, replace with real Marketplace reviews</div>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">

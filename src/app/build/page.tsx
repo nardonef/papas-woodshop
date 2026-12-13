@@ -11,13 +11,13 @@ export default function BuildPage() {
     <>
       <Nav />
       <main>
-        <PageHeader kicker="Table builder" title="Plan the table that fits your room">
+        <PageHeader title="Plan the table that fits your room">
           Pick a base, set the size, and watch the seat count update. Send the plan to Papa when it looks
           right; he&apos;ll firm everything up with you.
         </PageHeader>
         <TableBuilder />
       </main>
-      <Footer tagline />
+      <Footer />
     </>
   );
 }

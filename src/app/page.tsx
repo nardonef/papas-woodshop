@@ -35,7 +35,6 @@ export default function Home() {
         </div>
         <div className="px-page relative grid flex-1 grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] content-end items-end gap-x-[clamp(32px,5vw,72px)] gap-y-8 pt-[clamp(48px,8vw,120px)] pb-[clamp(40px,6vw,72px)]">
           <div>
-            <div className="mb-2 font-script text-[clamp(26px,3vw,34px)] text-gold">Reclaimed barn wood, hand-built one at a time</div>
             <h1 className="font-serif text-[clamp(42px,7vw,92px)] leading-[.98] font-medium tracking-[-.01em]">
               Built to gather.
               <br />
@@ -86,7 +85,6 @@ export default function Home() {
       <section className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] bg-green text-cream">
         <Photo src="workshop-planks.jpg" alt="Reclaimed planks being finished in the shop" sizes="(max-width: 900px) 100vw, 50vw" className="min-h-[420px]" />
         <div className="flex flex-col justify-center gap-7 px-[clamp(24px,5vw,72px)] py-[clamp(48px,6vw,80px)]">
-          <div className="font-script text-[30px] text-gold">From barn to dining room</div>
           <h2 className="h2-sm">A hundred-year-old board doesn&apos;t hurry, and neither does Papa.</h2>
           <div className="grid gap-[18px] text-[15px] leading-[1.55] text-line">
             {steps.map(([lead, copy], i) => (

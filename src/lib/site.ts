@@ -1,6 +1,5 @@
 export const site = {
   name: "Papa's Woodshop",
-  tagline: "Built to gather. Built to last.",
   phoneDisplay: "(914) 282-1270",
   phoneHref: "tel:9142821270",
   smsHref: "sms:9142821270",
