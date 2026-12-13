@@ -49,7 +49,7 @@ function Slider({
         <span className="font-semibold uppercase tracking-[.1em] text-muted">{label}</span>
         <span className="font-serif text-xl">{display}</span>
       </div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} />
+      <input type="range" aria-label={label} aria-valuetext={display} min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} />
       <div className="flex justify-between text-[11px] text-faint"><span>{lo}</span><span>{hi}</span></div>
     </label>
   );
@@ -195,7 +195,7 @@ export function TableBuilder() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 bg-white px-6 py-5">
+        <div aria-live="polite" className="grid grid-cols-2 gap-4 bg-white px-6 py-5">
           <div><div className={label}>Seats everyday</div><div className="font-serif text-[34px] leading-[1.1]">{d.seatsEveryday}</div></div>
           <div><div className={label}>Seats at a holiday</div><div className="font-serif text-[34px] leading-[1.1]">{d.seatsHoliday}</div></div>
         </div>

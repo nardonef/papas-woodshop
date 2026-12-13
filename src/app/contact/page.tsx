@@ -11,7 +11,7 @@ const ways = [
   { href: site.smsHref, label: "Text", value: "Send a photo of your space" },
   { href: site.emailHref, label: "Email", value: site.email },
   { href: site.marketplaceUrl, label: "Facebook Marketplace", value: "See current listings" },
-];
+].filter((w) => w.href);
 
 export default function ContactPage() {
   return (

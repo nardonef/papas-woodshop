@@ -6,8 +6,8 @@ export const site = {
   smsHref: "sms:9142821270",
   email: "mike.ryan50@gmail.com",
   emailHref: "mailto:mike.ryan50@gmail.com",
-  // TODO: replace with Papa's actual Marketplace listing URL
-  marketplaceUrl: "https://www.facebook.com/marketplace/",
+  // TODO: set to Papa's actual Marketplace listing URL; links stay hidden while empty
+  marketplaceUrl: "",
   location: "Poughquag, NY",
   // Sample quotes only; flip on once real reviews are in
   showTestimonials: false,
