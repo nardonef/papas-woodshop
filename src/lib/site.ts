@@ -8,8 +8,7 @@ export const site = {
   emailHref: "mailto:mike.ryan50@gmail.com",
   // TODO: replace with Papa's actual Marketplace listing URL
   marketplaceUrl: "https://www.facebook.com/marketplace/",
-  location: "Westchester County, NY",
-  showPrices: true,
+  location: "Poughquag, NY",
   // Sample quotes only; flip on once real reviews are in
   showTestimonials: false,
 };
@@ -18,6 +17,6 @@ export const navLinks = [
   ["/tables", "Tables"],
   ["/build", "Build yours"],
   ["/story", "Our Story"],
-  ["/pricing", "Pricing & FAQ"],
+  ["/pricing", "Ordering & FAQ"],
   ["/contact", "Contact"],
 ] as const;

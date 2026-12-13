@@ -6,19 +6,19 @@ import { Photo } from "@/components/Photo";
 import { site } from "@/lib/site";
 
 const facts = [
-  ["Hand-picked wood", "Every board comes from Pennsylvania barns, chosen by Papa for grain, color and character."],
+  ["Hand-picked wood", "Every board is reclaimed barn wood, chosen by Papa for grain, color and character."],
   ["Traditional joinery", "Pegged trestles and through-tenons. No visible hardware, nothing that loosens over time."],
   ["Built to your room", "Round, rectangular, or trestle. Sized to your space and how many you feed on Sunday."],
 ];
 
 const builds = [
-  { photo: "round-angle.jpg", title: '60" Round Trestle', price: "$2,200", meta: "Seats 4 to 6 · Natural finish · In stock" },
-  { photo: "xtrestle-side.jpg", title: "X-Trestle Farm Table", price: "Commission", meta: "Seats 6 to 10 · Pegged stretcher" },
-  { photo: "black-leg-chairs.jpg", title: "Farmhouse, Black Base", price: "Commission", meta: "Seats 4 to 8 · Painted base, natural top" },
+  { photo: "round-angle.jpg", title: '60" Round Trestle', meta: "Seats 4 to 6 · Natural finish · In stock" },
+  { photo: "xtrestle-side.jpg", title: "X-Trestle Farm Table", meta: "Seats 6 to 10 · Pegged stretcher" },
+  { photo: "black-leg-chairs.jpg", title: "Farmhouse, Black Base", meta: "Seats 4 to 8 · Painted base, natural top" },
 ];
 
 const steps = [
-  ["Sourcing.", "Papa drives to Amish country, PA and hand-picks boards from dismantled barns."],
+  ["Sourcing.", "Papa hand-picks boards from dismantled barns."],
   ["Milling.", "Nails pulled, boards dried, planed flat, and matched for grain and color."],
   ["Joinery.", "Trestles and bases cut and pegged by hand. Breadboard ends on every top."],
   ["Finish.", "Hand-rubbed oil finish that keeps the saw marks, nail holes and history."],
@@ -35,7 +35,7 @@ export default function Home() {
         </div>
         <div className="px-page relative grid flex-1 grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] content-end items-end gap-x-[clamp(32px,5vw,72px)] gap-y-8 pt-[clamp(48px,8vw,120px)] pb-[clamp(40px,6vw,72px)]">
           <div>
-            <div className="mb-2 font-script text-[clamp(26px,3vw,34px)] text-gold">Reclaimed Amish barn wood, hand-built one at a time</div>
+            <div className="mb-2 font-script text-[clamp(26px,3vw,34px)] text-gold">Reclaimed barn wood, hand-built one at a time</div>
             <h1 className="font-serif text-[clamp(42px,7vw,92px)] leading-[.98] font-medium tracking-[-.01em]">
               Built to gather.
               <br />
@@ -44,8 +44,8 @@ export default function Home() {
           </div>
           <div className="flex max-w-[520px] flex-col gap-6 pb-2.5">
             <p className="text-[clamp(16px,1.4vw,18px)] leading-[1.55] text-hero-text">
-              Dining tables made from barn wood Papa picks himself in Amish country, Pennsylvania, then joins the old way in his
-              Westchester County shop.
+              Dining tables made from barn wood Papa picks himself, then joins the old way in his Poughquag, New York
+              shop.
             </p>
             <div className="flex flex-wrap gap-3.5">
               <Button href="/tables">See the tables</Button>
@@ -76,10 +76,7 @@ export default function Home() {
           {builds.map((b) => (
             <Link key={b.title} href="/tables" className="flex flex-col gap-3.5">
               <Photo src={b.photo} alt={b.title} sizes="(max-width: 900px) 100vw, 400px" className="aspect-[4/3]" />
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="font-serif text-[22px]">{b.title}</span>
-                {site.showPrices && <span className="text-sm font-semibold text-green">{b.price}</span>}
-              </div>
+              <span className="font-serif text-[22px]">{b.title}</span>
               <div className="text-sm text-muted">{b.meta}</div>
             </Link>
           ))}

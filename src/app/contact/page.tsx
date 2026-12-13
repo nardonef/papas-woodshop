@@ -23,8 +23,8 @@ export default function ContactPage() {
             <div className="kicker">Let&apos;s make it yours.</div>
             <h1 className="mt-1.5 mb-[18px] font-serif text-[clamp(40px,4.8vw,60px)] leading-[1.02] font-medium tracking-[-.01em]">Tell Papa about your room</h1>
             <p className="text-[17px] leading-[1.6] text-muted">
-              A few details is all it takes to start. He&apos;ll call or write back within a day or two with questions and a rough
-              price. No obligation.
+              A few details is all it takes to start. He&apos;ll call or write back within a day or two with questions and a quote.
+              No obligation.
             </p>
           </div>
           <div className="grid gap-0.5 border border-line bg-line">
@@ -39,7 +39,7 @@ export default function ContactPage() {
             ))}
           </div>
           <div className="text-sm leading-[1.6] text-muted">
-            Westchester County, New York. Local pickup included; delivery available for an additional fee.
+            Poughquag, New York. Local pickup included; delivery available for an additional fee.
           </div>
         </div>
         <div className="border border-line bg-white p-[clamp(24px,3.5vw,40px)]">

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Photo } from "@/components/Photo";
 import { derive, initialState, type BaseColor, type BuilderState, type Oil, type Style } from "@/lib/builder";
-import { site } from "@/lib/site";
 
 const ON = "border-green";
 const OFF = "border-line";
@@ -147,7 +146,7 @@ export function TableBuilder() {
             {!d.isRound && (
               <Extra title="Matching bench" meta="Same wood and base color, one long side" on={s.bench} onClick={() => set({ bench: !s.bench })} />
             )}
-            <Extra title="Delivery and setup" meta="Otherwise local pickup in Westchester County, included" on={s.delivery} onClick={() => set({ delivery: !s.delivery })} />
+            <Extra title="Delivery and setup" meta="Otherwise local pickup in Poughquag, included" on={s.delivery} onClick={() => set({ delivery: !s.delivery })} />
           </div>
         </Step>
       </div>
@@ -207,17 +206,6 @@ export function TableBuilder() {
           <div className="text-sm leading-[1.6] text-muted">{d.summaryDetail}</div>
         </div>
 
-        {site.showPrices && (
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-green px-6 py-[22px] text-cream">
-            <div>
-              <div className="micro text-gold">Rough estimate</div>
-              <div className="mt-1 font-serif text-[30px] leading-[1.1]">{d.priceLabel}</div>
-            </div>
-            <div className="max-w-[200px] text-xs leading-normal text-line">
-              Firm quote from Papa once he&apos;s seen the wood on hand. Half down reserves your spot.
-            </div>
-          </div>
-        )}
 
         <div className="flex flex-wrap gap-3 bg-white px-6 py-5">
           <a href={d.smsHref} className="min-w-[160px] flex-1 bg-gold px-5 py-[15px] text-center text-[13px] font-semibold uppercase tracking-[.1em] text-ink">
