@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   ),
   title: { default: `${site.name} · Reclaimed barn wood dining tables`, template: `%s · ${site.name}` },
   description:
-    "Dining tables made from reclaimed Amish barn wood, hand-built one at a time in Westchester County, NY. In-stock tables and built-to-order commissions.",
+    "Dining tables made from reclaimed barn wood, hand-built one at a time in Poughquag, NY. In-stock tables and built-to-order commissions.",
   openGraph: { images: ["/photos/round-windsor.jpg"] },
 };
 

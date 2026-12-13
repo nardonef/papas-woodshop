@@ -1,6 +1,6 @@
 # Papa's Woodshop
 
-Marketing and lead-generation site for Papa's Woodshop: dining tables built from reclaimed Amish barn wood in Westchester County, NY. Six static pages, an interactive table builder, and a commission inquiry form. No accounts, cart, or payments.
+Marketing and lead-generation site for Papa's Woodshop: dining tables built from reclaimed barn wood in Poughquag, NY. Six static pages, an interactive table builder, and a commission inquiry form. No accounts, cart, or payments.
 
 Built with Next.js (App Router), TypeScript, and Tailwind v4. Deployed on Vercel.
 
@@ -33,11 +33,7 @@ The inquiry form on `/contact` posts to [Web3Forms](https://web3forms.com), whic
 
 All of these live in one place so they are easy to update:
 
-- `src/lib/site.ts`: phone, email, Facebook Marketplace URL (currently the generic Marketplace page), and two flags:
-  - `showPrices`: hides every price and the builder estimate site-wide when `false`.
-  - `showTestimonials`: currently `false` because the quotes in the design are samples. Flip to `true` after replacing them in `src/app/page.tsx` and `src/app/pricing/page.tsx`.
-- `src/lib/builder.ts`: the estimate formulas. Only the $2,200 round baseline is confirmed; the rest are placeholders.
+- `src/lib/site.ts`: phone, email, Facebook Marketplace URL (currently the generic Marketplace page), and the `showTestimonials` flag: currently `false` because the quotes in the design are samples. Flip to `true` after replacing them in `src/app/page.tsx` and `src/app/pricing/page.tsx`.
 - `src/app/story/page.tsx`: the portrait slot is a striped placeholder. Drop a photo into `public/photos/` and replace the placeholder `div` with a `<Photo>`.
-- `src/app/pricing/page.tsx`: "from" prices and the placeholder note.
 
 Photos live in `public/photos/` and are served through `next/image`.

@@ -56,21 +56,8 @@ export interface Derived {
   dims: string;
   summaryTitle: string;
   summaryDetail: string;
-  priceLabel: string;
   smsHref: string;
   mailHref: string;
-}
-
-const fmt = (n: number) => "$" + n.toLocaleString("en-US");
-
-function estimate(s: BuilderState): number {
-  let price: number;
-  if (s.style === "round") price = 2200 + Math.max(0, s.diameter - 60) * 40 - Math.max(0, 60 - s.diameter) * 25;
-  else if (s.style === "trestle") price = 2600 + (s.length - 6) * 300 + (s.width - 40) * 15;
-  else price = 2000 + (s.length - 6) * 250 + (s.width - 40) * 15;
-  if (s.base !== "natural") price += 150;
-  if (s.bench && s.style !== "round") price += 450;
-  return price;
 }
 
 export function derive(s: BuilderState): Derived {
@@ -104,10 +91,6 @@ export function derive(s: BuilderState): Derived {
     chairs.push({ x: -tableW / 2 - CHAIR_OFFSET, y: 0 }, { x: tableW / 2 + CHAIR_OFFSET, y: 0 });
   }
 
-  const price = estimate(s);
-  const lo = Math.round((price * 0.92) / 50) * 50;
-  const hi = Math.round((price * 1.08) / 50) * 50;
-
   const lengthLabel = Number.isInteger(s.length) ? `${s.length} ft` : `${Math.floor(s.length)} ft 6 in`;
   const dims = isRound ? `${s.diameter}" round` : `${lengthLabel} × ${s.width} in`;
   const summaryTitle = isRound ? `${s.diameter}" ${styleNames.round}` : `${dims} ${styleNames[s.style]}`;
@@ -119,7 +102,7 @@ export function derive(s: BuilderState): Derived {
   if (bench) detailParts.push("matching bench");
   detailParts.push(s.delivery ? "delivery and setup" : "local pickup");
   const summaryDetail = `${detailParts.join(" · ")}. Seats ${seatsEveryday} everyday, ${seatsHoliday} at a holiday.`;
-  const msg = `Hi Papa, I planned a table on your site: ${summaryTitle}, ${detailParts.join(", ")}. Seats ${seatsEveryday}/${seatsHoliday}. Estimate shown: ${fmt(lo)}–${fmt(hi)}.`;
+  const msg = `Hi Papa, I planned a table on your site: ${summaryTitle}, ${detailParts.join(", ")}. Seats ${seatsEveryday}/${seatsHoliday}.`;
 
   return {
     isRound,
@@ -137,7 +120,6 @@ export function derive(s: BuilderState): Derived {
     dims,
     summaryTitle,
     summaryDetail,
-    priceLabel: `${fmt(lo)} – ${fmt(hi)}`,
     smsHref: `${site.smsHref}?&body=${encodeURIComponent(msg)}`,
     mailHref: `${site.emailHref}?subject=${encodeURIComponent("Table plan: " + summaryTitle)}&body=${encodeURIComponent(msg)}`,
   };

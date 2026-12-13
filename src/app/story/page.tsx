@@ -9,8 +9,8 @@ export const metadata: Metadata = { title: "Our Story" };
 const process = [
   {
     photo: "workshop-planks.jpg",
-    title: "Sourcing in Amish country",
-    copy: "Papa drives to Pennsylvania and walks the piles from dismantled barns himself. He's picking for color, straight grain, and the character marks: nail holes, saw kerfs, weathering.",
+    title: "Sourcing the wood",
+    copy: "Papa walks the piles from dismantled barns himself. He's picking for color, straight grain, and the character marks: nail holes, saw kerfs, weathering.",
   },
   {
     photo: "tabletop-placemats.jpg",
@@ -42,7 +42,7 @@ export default function StoryPage() {
               He builds tables the way his grandfather&apos;s generation did, because it still works.
             </h1>
             <p className="text-[17px] leading-[1.65] text-muted">
-              Papa works a full week and spends his evenings and weekends in his shop in Westchester County, New York. He started
+              Papa works a full week and spends his evenings and weekends in his shop in Poughquag, New York. He started
               building for his own family, then for friends, then for strangers on Facebook Marketplace who kept asking if he had
               another one. Every table is his work alone, from picking the boards to rubbing in the last coat of oil.
             </p>
@@ -63,7 +63,7 @@ export default function StoryPage() {
           <div className="mx-auto max-w-[1200px]">
             <div className="mb-12 max-w-[680px]">
               <div className="eyebrow-gold mb-3">The process</div>
-              <h2 className="mb-3.5 font-serif text-[clamp(32px,4vw,48px)] leading-[1.08] font-medium">From an Amish barn to your dining room</h2>
+              <h2 className="mb-3.5 font-serif text-[clamp(32px,4vw,48px)] leading-[1.08] font-medium">From an old barn to your dining room</h2>
               <p className="text-base leading-[1.6] text-line">
                 There&apos;s no shortcut in any of this. Each step takes the time it takes, and that&apos;s most of why the tables come
                 out the way they do.

@@ -74,11 +74,6 @@ export default function TablesPage() {
             <div className="flex flex-col gap-5 p-[clamp(28px,4vw,48px)]">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="micro bg-green px-2.5 py-1.5 font-semibold text-cream">In stock · local pickup</span>
-                {site.showPrices && (
-                  <span className="font-serif text-[30px] text-green">
-                    $2,200 <span className="font-sans text-sm tracking-[.1em] text-muted">OBO</span>
-                  </span>
-                )}
               </div>
               <h3 className="font-serif text-[clamp(28px,3vw,38px)] leading-[1.1] font-medium">60&quot; Round Trestle Dining Table</h3>
               <p className="text-base leading-[1.6] text-muted">
