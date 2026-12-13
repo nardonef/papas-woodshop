@@ -47,9 +47,15 @@ export default function Home() {
               Dining tables made from barn wood Papa picks himself, then joins the old way in his Poughquag, New York
               shop.
             </p>
-            <div className="flex flex-wrap gap-3.5">
-              <Button href="/tables">See the tables</Button>
-              <Button href="/build" variant="outlineLight">Build your own</Button>
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-wrap gap-3.5">
+                <Button href={site.smsHref}>Text Papa</Button>
+                <Button href="/tables" variant="outlineLight">See the tables</Button>
+              </div>
+              <p className="text-sm text-hero-text">
+                Send a photo of your room to{" "}
+                <a href={site.smsHref} className="whitespace-nowrap border-b border-current">{site.phoneDisplay}</a>. Call or text.
+              </p>
             </div>
           </div>
         </div>

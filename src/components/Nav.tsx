@@ -13,10 +13,10 @@ export function Nav({ onHero = false }: { onHero?: boolean }) {
 
   return (
     <header className={`relative ${onHero ? "text-cream" : "border-b border-line"}`}>
-      <div className="px-page flex items-center justify-between gap-4 py-[22px]">
+      <div className="px-page flex items-center justify-between gap-2 py-[22px] sm:gap-4">
         <Link href="/" className="flex flex-col leading-none">
-          <span className="font-serif text-[19px] font-semibold tracking-[.06em] sm:text-[22px]">PAPA&apos;S WOODSHOP</span>
-          <span className={`mt-1.5 text-[10px] tracking-[.22em] ${onHero ? "text-gold" : "text-gold-muted"}`}>
+          <span className="font-serif text-[16px] font-semibold tracking-[.06em] whitespace-nowrap min-[400px]:text-[19px] sm:text-[22px]">PAPA&apos;S WOODSHOP</span>
+          <span className={`mt-1.5 text-[10px] tracking-[.12em] whitespace-nowrap min-[400px]:tracking-[.22em] ${onHero ? "text-gold" : "text-gold-muted"}`}>
             HANDCRAFTED FURNITURE
           </span>
         </Link>
@@ -25,7 +25,16 @@ export function Nav({ onHero = false }: { onHero?: boolean }) {
             <Link key={href} href={href} className={linkCls(href)}>{label}</Link>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <a
+            href={site.smsHref}
+            aria-label="Text Papa"
+            className={`border px-2.5 py-2 text-[11px] font-semibold uppercase tracking-[.1em] whitespace-nowrap ${
+              onHero ? "border-gold nav:hidden" : "border-ink sm:hidden"
+            }`}
+          >
+            Text<span className="max-[359px]:hidden"> Papa</span>
+          </a>
           {onHero ? (
             <Link
               href="/contact"
