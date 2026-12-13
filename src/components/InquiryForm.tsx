@@ -61,7 +61,7 @@ export function InquiryForm() {
   if (status === "sent") {
     return (
       <div ref={thanksRef} tabIndex={-1} className="flex flex-col gap-4 py-5 text-center outline-none">
-        <div className="font-script text-[40px] text-gold">Thank you, {firstName}.</div>
+        <div className="font-script text-[40px] text-gold-ink">Thank you, {firstName}.</div>
         <div className="font-serif text-[26px] leading-[1.3]">Papa has your note and will be in touch within a day or two.</div>
         <p className="text-[15px] leading-[1.6] text-muted">
           In the meantime, <Link href="/tables" className="border-b border-ink text-ink">look through the tables</Link> or text a photo
@@ -121,12 +121,12 @@ export function InquiryForm() {
       </label>
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
       {missing.length > 0 && (
-        <div id="inquiry-error" role="alert" className="text-[13px] text-[#8a3b2e]">
+        <div id="inquiry-error" role="alert" className="text-[13px] text-error">
           Name and a phone number or email are required.
         </div>
       )}
       {status === "error" && (
-        <div role="alert" className="text-[13px] text-[#8a3b2e]">
+        <div role="alert" className="text-[13px] text-error">
           Something went wrong sending this. Call or text {site.phoneDisplay}, or email{" "}
           <a href={site.emailHref} className="border-b border-current">{site.email}</a>.
         </div>

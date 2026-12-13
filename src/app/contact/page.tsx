@@ -29,12 +29,12 @@ export default function ContactPage() {
           </div>
           <div className="grid gap-0.5 border border-line bg-line">
             {ways.map((w) => (
-              <a key={w.label} href={w.href} className="flex items-center justify-between gap-4 bg-white px-[22px] py-5">
+              <a key={w.label} href={w.href} className="flex items-center justify-between gap-4 bg-paper px-[22px] py-5">
                 <div className="min-w-0">
                   <div className="mb-1 text-[11px] tracking-[.16em] uppercase text-muted">{w.label}</div>
                   <div className="font-serif text-[22px] [overflow-wrap:anywhere]">{w.value}</div>
                 </div>
-                <span className="text-[22px] text-gold">→</span>
+                <span className="text-[22px] text-gold-ink">→</span>
               </a>
             ))}
           </div>
@@ -42,7 +42,7 @@ export default function ContactPage() {
             Poughquag, New York. Local pickup included; delivery available for an additional fee.
           </div>
         </div>
-        <div className="border border-line bg-white p-[clamp(24px,3.5vw,40px)]">
+        <div className="border border-line bg-paper p-[clamp(24px,3.5vw,40px)]">
           <InquiryForm />
         </div>
       </main>

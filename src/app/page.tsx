@@ -128,7 +128,7 @@ export default function Home() {
         {site.showTestimonials && (
           <section className="px-page bg-cream-2 py-[clamp(64px,8vw,96px)]">
             <div className="mx-auto max-w-[820px] text-center">
-              <div className="mb-7 font-serif text-[72px] leading-[.5] text-gold">“</div>
+              <div className="mb-7 font-serif text-[72px] leading-[.5] text-gold-ink">“</div>
               <p className="mb-6 font-serif text-[clamp(22px,2.6vw,30px)] leading-[1.4] italic [text-wrap:balance]">
                 Every holiday since, twelve of us have fit around it. You can feel the weight of it when you lean in.
               </p>
