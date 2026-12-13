@@ -4,7 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { Photo } from "@/components/Photo";
 
-export const metadata: Metadata = { title: "Our Story" };
+export const metadata: Metadata = { title: "Our story" };
 
 const process = [
   {
@@ -36,8 +36,8 @@ export default function StoryPage() {
       <Nav />
       <main>
         <section className="grid min-h-[70vh] grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]">
-          <div className="flex flex-col justify-center gap-[22px] px-[clamp(20px,5vw,64px)] py-[clamp(48px,7vw,96px)]">
-            <div className="kicker">About Papa</div>
+          <div className="flex flex-col justify-center gap-6 px-[clamp(20px,5vw,64px)] py-[clamp(48px,7vw,96px)]">
+            <div className="eyebrow">About Papa</div>
             <h1 className="font-serif text-[clamp(40px,4.8vw,64px)] leading-[1.02] font-medium tracking-[-.01em]">
               He builds tables the way his grandfather&apos;s generation did, because it still works.
             </h1>
@@ -47,23 +47,19 @@ export default function StoryPage() {
               another one. Every table is his work alone, from picking the boards to rubbing in the last coat of oil.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Button href="/contact" variant="green" className="!py-3.5">Talk to Papa</Button>
+              <Button href="/contact" variant="green">Talk to Papa</Button>
               <Button href="/tables" variant="outline">See his tables</Button>
             </div>
           </div>
-          {/* Portrait slot: swap for a Photo once Papa's shop portrait exists */}
-          <div className="relative min-h-[420px] bg-[repeating-linear-gradient(135deg,#e6dfd0_0_12px,#ebe3d4_12px_24px)]">
-            <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
-              <span className="border border-dashed border-faint bg-cream px-3.5 py-2.5 font-mono text-[13px] text-muted">portrait of Papa in the shop</span>
-            </div>
-          </div>
+          {/* Stand-in until Papa's shop portrait exists */}
+          <Photo src="xtrestle-chandelier.jpg" alt="X-trestle farm table under a chandelier" sizes="(max-width: 700px) 100vw, 50vw" className="min-h-[420px]" />
         </section>
 
-        <section className="px-page bg-green-deep py-[clamp(56px,7vw,96px)] text-cream">
+        <section className="on-dark px-page bg-green-deep py-[clamp(56px,7vw,96px)] text-cream">
           <div className="mx-auto max-w-[1200px]">
             <div className="mb-12 max-w-[680px]">
               <div className="eyebrow-gold mb-3">The process</div>
-              <h2 className="mb-3.5 font-serif text-[clamp(32px,4vw,48px)] leading-[1.08] font-medium">From an old barn to your dining room</h2>
+              <h2 className="mb-4 font-serif text-[clamp(32px,4vw,48px)] leading-[1.08] font-medium">From an old barn to your dining room</h2>
               <p className="text-base leading-[1.6] text-line">
                 There&apos;s no shortcut in any of this. Each step takes the time it takes, and that&apos;s most of why the tables come
                 out the way they do.
@@ -71,9 +67,9 @@ export default function StoryPage() {
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(260px,1fr))] gap-0.5 bg-cream/12">
               {process.map((p, i) => (
-                <div key={p.title} className={`flex flex-col gap-3.5 bg-green-deep py-8 ${i === 0 ? "pr-7" : i === 3 ? "pl-7" : "px-7"}`}>
+                <div key={p.title} className={`flex flex-col gap-4 bg-green-deep py-8 ${i === 0 ? "pr-7" : i === 3 ? "pl-7" : "px-7"}`}>
                   <Photo src={p.photo} alt={p.title} position={p.position} sizes="(max-width: 900px) 100vw, 300px" className="aspect-[4/3]" />
-                  <div className="font-serif text-[40px] leading-none text-gold">0{i + 1}</div>
+                  <div className="font-serif text-[40px] leading-none text-gold tabular-nums">{i + 1}</div>
                   <h3 className="font-serif text-2xl font-medium">{p.title}</h3>
                   <p className="text-[15px] leading-[1.6] text-line">{p.copy}</p>
                 </div>
@@ -100,9 +96,9 @@ export default function StoryPage() {
         </section>
 
         <section className="px-page bg-cream-2 py-[clamp(48px,6vw,72px)] text-center">
-          <div className="kicker">Have a room in mind?</div>
-          <h2 className="mt-1.5 mb-6 font-serif text-[clamp(28px,3.5vw,40px)] leading-[1.1] font-medium">Tell Papa how many you seat. He&apos;ll take it from there.</h2>
-          <Button href="/contact" variant="green" className="!px-[30px] !py-4">Start a commission</Button>
+          <div className="eyebrow">Have a room in mind?</div>
+          <h2 className="mt-3 mb-6 font-serif text-[clamp(28px,3.5vw,40px)] leading-[1.1] font-medium">Tell Papa how many you seat. He&apos;ll take it from there.</h2>
+          <Button href="/contact" variant="green">Start a commission</Button>
         </section>
       </main>
       <Footer />

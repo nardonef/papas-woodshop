@@ -9,11 +9,11 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = { title: "Tables" };
 
 const specs = [
-  ["Diameter", "60 inches"],
-  ["Height", "30 inches"],
-  ["Top", '2" solid reclaimed wood'],
-  ["Finish", "Natural, hand-rubbed"],
-];
+  ["Diameter", "60 inches", true],
+  ["Height", "30 inches", true],
+  ["Top", '2" solid reclaimed wood', false],
+  ["Finish", "Natural, hand-rubbed", false],
+] as const;
 
 const styles = [
   {
@@ -63,7 +63,7 @@ export default function TablesPage() {
         <section className="px-page mx-auto max-w-[1200px] pb-20">
           <div className="mb-7 flex items-baseline justify-between border-b border-ink pb-3">
             <h2 className="font-serif text-[28px] font-medium">Available now</h2>
-            <span className="text-xs font-semibold tracking-[.14em] uppercase text-green">1 table</span>
+            <span className="text-sm font-medium text-green">1 table</span>
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] border border-line bg-white">
             <div className="grid grid-cols-2 gap-0.5 bg-line">
@@ -73,7 +73,7 @@ export default function TablesPage() {
             </div>
             <div className="flex flex-col gap-5 p-[clamp(28px,4vw,48px)]">
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="micro bg-green px-2.5 py-1.5 font-semibold text-cream">In stock · local pickup</span>
+                <span className="bg-green px-3 py-1 text-[13px] font-medium text-cream">In stock · local pickup</span>
               </div>
               <h3 className="font-serif text-[clamp(28px,3vw,38px)] leading-[1.1] font-medium">60&quot; Round Trestle Dining Table</h3>
               <p className="text-base leading-[1.6] text-muted">
@@ -81,16 +81,16 @@ export default function TablesPage() {
                 Traditional joinery throughout. Seats four comfortably, six at a holiday.
               </p>
               <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm leading-normal">
-                {specs.map(([k, v]) => (
+                {specs.map(([k, v, dim]) => (
                   <div key={k}>
-                    <div className="micro text-muted">{k}</div>
-                    {v}
+                    <div className="text-[13px] text-muted">{k}</div>
+                    {dim ? <span className="font-script text-[22px] leading-none text-brass">{v}</span> : v}
                   </div>
                 ))}
               </div>
-              <div className="mt-1.5 flex flex-wrap gap-3">
-                <Button href="/contact" className="!px-6 !py-3.5">Ask about this table</Button>
-                <Button href={site.phoneHref} variant="outline" className="!px-6 !py-3.5">Call or text</Button>
+              <div className="mt-2 flex flex-wrap gap-3">
+                <Button href="/contact">Ask about this table</Button>
+                <Button href={site.phoneHref} variant="outline">Call or text</Button>
               </div>
             </div>
           </div>
@@ -100,7 +100,7 @@ export default function TablesPage() {
           <div className="mx-auto max-w-[1200px]">
             <div className="mb-11 max-w-[640px]">
               <div className="eyebrow mb-3">Built to order</div>
-              <h2 className="h2 mb-3.5">Three styles, any size</h2>
+              <h2 className="h2 mb-4">Three styles, any size</h2>
               <p className="text-base leading-[1.6] text-muted">
                 Pick a base, tell Papa how many you seat and how much room you have. Lead time is usually 6 to 10 weeks depending
                 on the wood on hand.
@@ -110,7 +110,7 @@ export default function TablesPage() {
               {styles.map((s) => (
                 <div key={s.title} className="flex flex-col border border-line bg-cream">
                   <Photo src={s.photo} alt={s.title} sizes="(max-width: 900px) 100vw, 400px" className="aspect-[4/3]" />
-                  <div className="flex flex-1 flex-col gap-2.5 p-[26px]">
+                  <div className="flex flex-1 flex-col gap-3 p-6">
                     <h3 className="font-serif text-[26px] font-medium">{s.title}</h3>
                     <p className="flex-1 text-[15px] leading-[1.55] text-muted">{s.copy}</p>
                     <div className="border-t border-line pt-3 text-[13px] text-muted">{s.meta}</div>
@@ -119,8 +119,8 @@ export default function TablesPage() {
               ))}
             </div>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
-              <Button href="/build" variant="green" className="!px-[30px] !py-4">Plan yours in the builder</Button>
-              <Button href="/contact" variant="outline" className="!px-[30px] !py-4">Start a commission</Button>
+              <Button href="/build" variant="green">Plan yours in the builder</Button>
+              <Button href="/contact" variant="outline">Start a commission</Button>
             </div>
           </div>
         </section>

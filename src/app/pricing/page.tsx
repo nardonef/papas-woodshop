@@ -47,7 +47,7 @@ export default function PricingPage() {
         <section className="px-page mx-auto max-w-[1200px] pt-2 pb-section">
           <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-0.5 border border-line bg-line">
             {cards.map((c) => (
-              <div key={c.title} className="flex flex-col gap-2.5 bg-cream px-7 py-8">
+              <div key={c.title} className="flex flex-col gap-3 bg-cream px-7 py-8">
                 <Photo src={c.photo} alt={c.title} sizes="(max-width: 900px) 100vw, 400px" className="mb-2 aspect-[3/2]" />
                 <h3 className="font-serif text-2xl font-medium">{c.title}</h3>
                 <div className="text-sm text-muted">{c.meta}</div>
@@ -57,7 +57,7 @@ export default function PricingPage() {
           <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-10 gap-y-6 text-[15px] leading-[1.55] text-muted">
             {notes.map(([title, copy]) => (
               <div key={title}>
-                <div className="mb-1 font-semibold text-ink">{title}</div>
+                <div className="mb-1 font-medium text-ink">{title}</div>
                 {copy}
               </div>
             ))}
@@ -79,7 +79,7 @@ export default function PricingPage() {
                 <details key={q} className="group border-b border-line-2">
                   <summary className="flex justify-between gap-5 py-5 font-serif text-xl">
                     <span>{q}</span>
-                    <span className="text-2xl leading-none text-gold transition-transform duration-150 group-open:rotate-45">+</span>
+                    <span className="text-2xl leading-none text-brass transition-transform duration-150 ease-out group-open:rotate-45">+</span>
                   </summary>
                   <p className="mb-5 text-[15px] leading-[1.6] text-muted">{a}</p>
                 </details>
@@ -91,15 +91,15 @@ export default function PricingPage() {
         {site.showTestimonials && (
           <section className="px-page py-section mx-auto max-w-[1200px]">
             <div className="mb-10 text-center">
-              <div className="font-script text-[30px] text-gold">From the families</div>
-              <h2 className="h2-sm mt-1">What owners say</h2>
-              <div className="mt-2.5 font-mono text-xs text-faint">sample quotes, replace with real Marketplace reviews</div>
+              <div className="eyebrow">From the families</div>
+              <h2 className="h2-sm mt-3">What owners say</h2>
+              <div className="mt-3 font-mono text-xs text-muted">sample quotes, replace with real Marketplace reviews</div>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
               {quotes.map(([quote, who]) => (
                 <div key={who} className="border-t-[3px] border-gold pt-7">
-                  <p className="mb-4 font-serif text-[21px] leading-[1.45] italic">{quote}</p>
-                  <div className="text-xs tracking-[.14em] uppercase text-muted">{who}</div>
+                  <p className="mb-4 font-serif text-[21px] leading-[1.45]">{quote}</p>
+                  <div className="text-sm text-muted">{who}</div>
                 </div>
               ))}
             </div>

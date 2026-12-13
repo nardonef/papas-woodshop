@@ -5,12 +5,11 @@ import "./globals.css";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["400", "500"],
   variable: "--font-playfair",
 });
-const workSans = Work_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-work-sans" });
-const caveat = Caveat({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-caveat" });
+const workSans = Work_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-work-sans" });
+const caveat = Caveat({ subsets: ["latin"], weight: ["500"], variable: "--font-caveat" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(
