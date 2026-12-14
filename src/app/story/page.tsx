@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Our Story" };
 
 const process = [
   {
-    photo: "workshop-planks.jpg",
+    photo: "round-top.jpg",
     title: "Sourcing the wood",
     copy: "Papa walks the piles from dismantled barns himself. He's picking for color, straight grain, and the character marks: nail holes, saw kerfs, weathering.",
   },
@@ -24,7 +24,7 @@ const process = [
     copy: "Trestles and pedestals are cut and fitted with mortise-and-tenon joints and locked with wooden pegs. Tops get breadboard ends so they stay flat through the seasons.",
   },
   {
-    photo: "round-top.jpg",
+    photo: "black-leg-garland.jpg",
     title: "A finish you can live with",
     copy: "Hand-rubbed oil, several coats. It brings up the grain without hiding the history, and it's easy to touch up at home if life leaves a mark.",
   },
@@ -51,12 +51,13 @@ export default function StoryPage() {
               <Button href="/tables" variant="outline">See his tables</Button>
             </div>
           </div>
-          {/* Portrait slot: swap for a Photo once Papa's shop portrait exists */}
-          <div className="relative min-h-[420px] bg-[repeating-linear-gradient(135deg,#e6dfd0_0_12px,#ebe3d4_12px_24px)]">
-            <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
-              <span className="border border-dashed border-faint bg-cream px-3.5 py-2.5 font-mono text-[13px] text-muted">portrait of Papa in the shop</span>
-            </div>
-          </div>
+          <Photo
+            src="workshop-planks.jpg"
+            alt="A reclaimed barn-wood top on the bench in Papa's shop, just oiled"
+            sizes="(max-width: 700px) 100vw, 50vw"
+            priority
+            className="min-h-[420px]"
+          />
         </section>
 
         <section className="px-page bg-green-deep py-[clamp(56px,7vw,96px)] text-cream">

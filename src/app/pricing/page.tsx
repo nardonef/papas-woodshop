@@ -2,21 +2,22 @@ import type { Metadata } from "next";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { PageHeader } from "@/components/PageHeader";
-import { Photo } from "@/components/Photo";
+import { Button } from "@/components/Button";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Ordering & FAQ" };
 
-const cards = [
-  { photo: "round-angle.jpg", title: "Round Pedestal", meta: '48" to 66" diameter · seats 4 to 8' },
-  { photo: "xtrestle-side.jpg", title: "X-Trestle Farm Table", meta: "6 to 8 ft · seats 6 to 10" },
-  { photo: "black-leg-bench.jpg", title: "Farmhouse, Painted Base", meta: "5 to 8 ft · seats 4 to 8 · bench optional" },
+const steps = [
+  ["Tell Papa about your room", "Text, call, or send the inquiry form or a plan from the table builder. Room size and how many you seat is enough to start."],
+  ["Get a quote", "Free, and usually the same day."],
+  ["Reserve with half down", "The deposit holds the wood and your spot on the bench. Papa gives you a real finish date."],
+  ["Papa builds it", "Usually 6 to 10 weeks, depending on the wood in the shop and the tables ahead of yours."],
+  ["Pickup or delivery", "Pay the balance when the table is ready. Pickup in Poughquag is included; delivery is extra, based on distance."],
 ];
 
 const notes = [
   ["What's included", "Design conversation, hand-picked reclaimed wood, traditional joinery, hand-rubbed finish, and local pickup in Poughquag."],
   ["What moves the price", "Overall size and top thickness, base style, a painted base, a matching bench, and delivery distance."],
-  ["How payment works", "Half down to reserve the wood and a spot on the bench, the balance at pickup or delivery."],
 ];
 
 const faq = [
@@ -40,21 +41,24 @@ export default function PricingPage() {
       <Nav />
       <main>
         <PageHeader kicker="Ordering" title="How a commission works">
-          Every table is quoted individually because the size, base, and the boards on hand all move the number. Quotes are free
-          and usually same-day.
+          Every table is quoted individually because the size, base, and the boards on hand all move the number. Here&apos;s how it
+          goes from first message to your dining room.
         </PageHeader>
 
         <section className="px-page mx-auto max-w-[1200px] pt-2 pb-section">
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-0.5 border border-line bg-line">
-            {cards.map((c) => (
-              <div key={c.title} className="flex flex-col gap-2.5 bg-cream px-7 py-8">
-                <Photo src={c.photo} alt={c.title} sizes="(max-width: 900px) 100vw, 400px" className="mb-2 aspect-[3/2]" />
-                <h3 className="font-serif text-2xl font-medium">{c.title}</h3>
-                <div className="text-sm text-muted">{c.meta}</div>
-              </div>
+          <ol className="border-t border-ink">
+            {steps.map(([title, copy]) => (
+              <li key={title} className="grid gap-x-10 gap-y-1.5 border-b border-line-2 py-6 wide:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+                <h2 className="font-serif text-[clamp(22px,2.4vw,28px)] leading-tight font-medium">{title}</h2>
+                <p className="text-base leading-[1.6] text-muted">{copy}</p>
+              </li>
             ))}
+          </ol>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={site.smsHref}>Text Papa</Button>
+            <Button href="/contact" variant="outline">Send an inquiry</Button>
           </div>
-          <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-10 gap-y-6 text-[15px] leading-[1.55] text-muted">
+          <div className="mt-14 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-10 gap-y-6 text-[15px] leading-[1.55] text-muted">
             {notes.map(([title, copy]) => (
               <div key={title}>
                 <div className="mb-1 font-semibold text-ink">{title}</div>
@@ -79,7 +83,7 @@ export default function PricingPage() {
                 <details key={q} className="group border-b border-line-2">
                   <summary className="flex justify-between gap-5 py-5 font-serif text-xl">
                     <span>{q}</span>
-                    <span className="text-2xl leading-none text-gold transition-transform duration-150 group-open:rotate-45">+</span>
+                    <span aria-hidden="true" className="text-2xl leading-none text-gold-muted transition-transform duration-150 group-open:rotate-45">+</span>
                   </summary>
                   <p className="mb-5 text-[15px] leading-[1.6] text-muted">{a}</p>
                 </details>
@@ -91,7 +95,7 @@ export default function PricingPage() {
         {site.showTestimonials && (
           <section className="px-page py-section mx-auto max-w-[1200px]">
             <div className="mb-10 text-center">
-              <div className="font-script text-[30px] text-gold">From the families</div>
+              <div className="font-script text-[30px] text-gold-muted">From the families</div>
               <h2 className="h2-sm mt-1">What owners say</h2>
               <div className="mt-2.5 font-mono text-xs text-faint">sample quotes, replace with real Marketplace reviews</div>
             </div>

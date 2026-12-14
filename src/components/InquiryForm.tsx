@@ -51,7 +51,7 @@ export function InquiryForm() {
   if (status === "sent") {
     return (
       <div className="flex flex-col gap-4 py-5 text-center">
-        <div className="font-script text-[40px] text-gold">Thank you, {firstName}.</div>
+        <div className="font-script text-[40px] text-gold-muted">Thank you, {firstName}.</div>
         <div className="font-serif text-[26px] leading-[1.3]">Papa has your note and will be in touch within a day or two.</div>
         <p className="text-[15px] leading-[1.6] text-muted">
           In the meantime, <Link href="/tables" className="border-b border-ink text-ink">look through the tables</Link> or text a photo

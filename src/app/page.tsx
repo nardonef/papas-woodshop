@@ -11,12 +11,6 @@ const facts = [
   ["Built to your room", "Round, rectangular, or trestle. Sized to your space and how many you feed on Sunday."],
 ];
 
-const builds = [
-  { photo: "round-angle.jpg", title: '60" Round Trestle', meta: "Seats 4 to 6 · Natural finish · In stock" },
-  { photo: "xtrestle-side.jpg", title: "X-Trestle Farm Table", meta: "Seats 6 to 10 · Pegged stretcher" },
-  { photo: "black-leg-chairs.jpg", title: "Farmhouse, Black Base", meta: "Seats 4 to 8 · Painted base, natural top" },
-];
-
 const steps = [
   ["Sourcing.", "Papa hand-picks boards from dismantled barns."],
   ["Milling.", "Nails pulled, boards dried, planed flat, and matched for grain and color."],
@@ -27,7 +21,7 @@ const steps = [
 export default function Home() {
   return (
     <>
-      <section className="relative flex min-h-[min(92vh,860px)] flex-col text-cream">
+      <section className="relative flex min-h-[min(92vh,860px)] flex-col text-cream [--focus-ring:var(--color-cream)]">
         <Photo src="round-windsor.jpg" alt="Round reclaimed-wood table with black Windsor chairs" position="center 60%" priority className="absolute inset-0" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,42,31,.6)_0%,rgba(22,42,31,.2)_35%,rgba(22,42,31,.88)_100%)]" />
         <div className="relative">
@@ -47,9 +41,15 @@ export default function Home() {
               Dining tables made from barn wood Papa picks himself, then joins the old way in his Poughquag, New York
               shop.
             </p>
-            <div className="flex flex-wrap gap-3.5">
-              <Button href="/tables">See the tables</Button>
-              <Button href="/build" variant="outlineLight">Build your own</Button>
+            <div className="flex flex-col gap-3">
+              <div className="flex flex-wrap gap-3.5">
+                <Button href={site.smsHref}>Text Papa</Button>
+                <Button href="/tables" variant="outlineLight">See the tables</Button>
+              </div>
+              <p className="text-sm text-hero-text">
+                Send a photo of your room to{" "}
+                <a href={site.smsHref} className="whitespace-nowrap border-b border-current">{site.phoneDisplay}</a>. Call or text.
+              </p>
             </div>
           </div>
         </div>
@@ -65,21 +65,20 @@ export default function Home() {
       </section>
 
       <section className="px-page mx-auto max-w-[1280px] pt-section pb-[clamp(48px,6vw,72px)]">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+        <Link href="/tables" className="block">
+          <Photo
+            src="black-leg-garland.jpg"
+            alt="Farmhouse table with a painted black base, set for the holidays"
+            sizes="(max-width: 1280px) 100vw, 1280px"
+            className="aspect-[4/3] sm:aspect-[2.14/1]"
+          />
+        </Link>
+        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
           <div>
-            <div className="eyebrow mb-3">Recent builds</div>
-            <h2 className="h2">Three ways to set a table</h2>
+            <h2 className="font-serif text-[clamp(24px,2.6vw,30px)] font-medium">Farmhouse table, painted base</h2>
+            <p className="mt-1 text-sm text-muted">Natural reclaimed top · seats 4 to 8 · built to order</p>
           </div>
-          <Button href="/tables" variant="text">All tables</Button>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-7">
-          {builds.map((b) => (
-            <Link key={b.title} href="/tables" className="flex flex-col gap-3.5">
-              <Photo src={b.photo} alt={b.title} sizes="(max-width: 900px) 100vw, 400px" className="aspect-[4/3]" />
-              <span className="font-serif text-[22px]">{b.title}</span>
-              <div className="text-sm text-muted">{b.meta}</div>
-            </Link>
-          ))}
+          <Button href="/tables" variant="text">See all the tables</Button>
         </div>
       </section>
 
@@ -147,7 +146,10 @@ export default function Home() {
             tops, honest joints, and wood with a story. He sold the first few on Facebook Marketplace. The families who bought
             them keep sending photos.
           </p>
-          <Button href="/story" variant="text" className="self-start">Meet Papa</Button>
+          <div className="flex flex-wrap gap-x-8 gap-y-4">
+            <Button href="/tables#past-builds" variant="text">See their photos</Button>
+            <Button href="/story" variant="text">Meet Papa</Button>
+          </div>
         </div>
       </section>
 

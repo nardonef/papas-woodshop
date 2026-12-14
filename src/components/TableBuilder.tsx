@@ -32,7 +32,7 @@ function Step({ n, title, children }: { n: string; title: string; children: Reac
   return (
     <div>
       <div className="mb-4 flex items-baseline gap-3.5">
-        <span className="font-serif text-[26px] text-gold">{n}</span>
+        <span className="font-serif text-[26px] text-gold-muted">{n}</span>
         <h2 className="font-serif text-2xl font-medium">{title}</h2>
       </div>
       {children}
@@ -50,7 +50,7 @@ function Slider({
         <span className="font-serif text-xl">{display}</span>
       </div>
       <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} />
-      <div className="flex justify-between text-[11px] text-faint"><span>{lo}</span><span>{hi}</span></div>
+      <div className="flex justify-between text-xs text-muted"><span>{lo}</span><span>{hi}</span></div>
     </label>
   );
 }
@@ -62,7 +62,7 @@ function Extra({ title, meta, on, onClick }: { title: string; meta: string; on: 
         <span className="block text-[15px] font-semibold">{title}</span>
         <span className="mt-0.5 block text-[13px] text-muted">{meta}</span>
       </span>
-      <span className={`text-xs font-semibold uppercase tracking-[.1em] ${on ? "text-green" : "text-gold"}`}>{on ? "Added" : "Add"}</span>
+      <span className={`text-xs font-semibold uppercase tracking-[.1em] ${on ? "text-green" : "text-muted"}`}>{on ? "Added ✓" : "Add"}</span>
     </button>
   );
 }
@@ -78,6 +78,13 @@ export function TableBuilder() {
     const ro = new ResizeObserver(([e]) => setPlanScale(Math.min(1, e.contentRect.width / PLAN_W)));
     ro.observe(planRef.current!);
     return () => ro.disconnect();
+  }, []);
+  const resultRef = useRef<HTMLDivElement>(null);
+  const [resultVisible, setResultVisible] = useState(true);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setResultVisible(e.isIntersecting));
+    io.observe(resultRef.current!);
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -151,11 +158,11 @@ export function TableBuilder() {
         </Step>
       </div>
 
-      <div className="flex flex-col gap-0.5 border border-line bg-line wide:sticky wide:top-6">
+      <div ref={resultRef} id="plan" className="flex scroll-mt-4 flex-col gap-0.5 border border-line bg-line wide:sticky wide:top-6">
         <div className="bg-white px-6 pt-6 pb-4">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-xs font-semibold uppercase tracking-[.16em] text-muted">Plan view</span>
-            <span className="text-xs text-faint">chairs shown 20 in wide</span>
+            <span className="text-xs text-muted">chairs shown 20 in wide</span>
           </div>
           <div
             ref={planRef}
@@ -215,6 +222,23 @@ export function TableBuilder() {
             Email it
           </a>
         </div>
+      </div>
+
+      <div
+        inert={resultVisible}
+        className={`fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 bg-green px-page pt-3 pb-[max(12px,env(safe-area-inset-bottom))] text-cream shadow-[0_-4px_16px_rgba(0,0,0,.15)] motion-safe:transition-transform motion-safe:duration-200 motion-safe:ease-out wide:hidden ${
+          resultVisible ? "translate-y-full" : "translate-y-0"
+        }`}
+      >
+        <div className="min-w-0">
+          <div className="font-serif text-xl leading-tight">
+            Seats {d.seatsEveryday} <span className="text-base text-line">· {d.seatsHoliday} at a holiday</span>
+          </div>
+          <div className="mt-0.5 truncate text-[13px] text-line">{d.dims}</div>
+        </div>
+        <a href="#plan" className="flex-none border border-gold px-4 py-3 text-xs font-semibold uppercase tracking-[.1em] whitespace-nowrap">
+          See plan
+        </a>
       </div>
     </div>
   );
