@@ -6,7 +6,7 @@ import { Photo } from "@/components/Photo";
 import { site } from "@/lib/site";
 
 const facts = [
-  ["Hand-picked wood", "Every board is reclaimed barn wood, chosen by Papa for grain, color and character."],
+  ["Hand-picked wood", "Every board is chosen by Papa himself for grain, color and character."],
   ["Traditional joinery", "Pegged trestles and through-tenons. No visible hardware, nothing that loosens over time."],
   ["Built to your room", "Round, rectangular, or trestle. Sized to your space and how many you feed on Sunday."],
 ];
@@ -18,24 +18,24 @@ const builds = [
 ];
 
 const steps = [
-  ["Sourcing.", "Papa hand-picks boards from dismantled barns."],
-  ["Milling.", "Nails pulled, boards dried, planed flat, and matched for grain and color."],
+  ["Sourcing.", "Papa hand-picks every board himself."],
+  ["Milling.", "Boards dried, planed flat, and matched for grain and color."],
   ["Joinery.", "Trestles and bases cut and pegged by hand. Breadboard ends on every top."],
-  ["Finish.", "Hand-rubbed oil finish that keeps the saw marks, nail holes and history."],
+  ["Finish.", "Hand-rubbed oil finish that brings up the grain and character."],
 ];
 
 export default function Home() {
   return (
     <>
       <section className="relative flex min-h-[min(92vh,860px)] flex-col text-cream">
-        <Photo src="round-windsor.jpg" alt="Round reclaimed-wood table with black Windsor chairs" position="center 60%" priority className="absolute inset-0" />
+        <Photo src="round-windsor.jpg" alt="Round wood table with black Windsor chairs" position="center 60%" priority className="absolute inset-0" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,42,31,.6)_0%,rgba(22,42,31,.2)_35%,rgba(22,42,31,.88)_100%)]" />
         <div className="relative">
           <Nav onHero />
         </div>
         <div className="px-page relative grid flex-1 grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] content-end items-end gap-x-[clamp(32px,5vw,72px)] gap-y-8 pt-[clamp(48px,8vw,120px)] pb-[clamp(40px,6vw,72px)]">
           <div>
-            <div className="mb-2 font-script text-[clamp(26px,3vw,34px)] text-gold">Reclaimed barn wood, hand-built one at a time</div>
+            <div className="mb-2 font-script text-[clamp(26px,3vw,34px)] text-gold">Hand-picked wood, hand-built one at a time</div>
             <h1 className="font-serif text-[clamp(42px,7vw,92px)] leading-[.98] font-medium tracking-[-.01em]">
               Built to gather.
               <br />
@@ -44,7 +44,7 @@ export default function Home() {
           </div>
           <div className="flex max-w-[520px] flex-col gap-6 pb-2.5">
             <p className="text-[clamp(16px,1.4vw,18px)] leading-[1.55] text-hero-text">
-              Dining tables made from barn wood Papa picks himself, then joins the old way in his Poughquag, New York
+              Dining tables made from wood Papa picks himself, then joins the old way in his Poughquag, New York
               shop.
             </p>
             <div className="flex flex-wrap gap-3.5">
@@ -84,10 +84,10 @@ export default function Home() {
       </section>
 
       <section className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] bg-green text-cream">
-        <Photo src="workshop-planks.jpg" alt="Reclaimed planks being finished in the shop" sizes="(max-width: 900px) 100vw, 50vw" className="min-h-[420px]" />
+        <Photo src="workshop-planks.jpg" alt="Planks being finished in the shop" sizes="(max-width: 900px) 100vw, 50vw" className="min-h-[420px]" />
         <div className="flex flex-col justify-center gap-7 px-[clamp(24px,5vw,72px)] py-[clamp(48px,6vw,80px)]">
-          <div className="font-script text-[30px] text-gold">From barn to dining room</div>
-          <h2 className="h2-sm">A hundred-year-old board doesn&apos;t hurry, and neither does Papa.</h2>
+          <div className="font-script text-[30px] text-gold">From the board pile to your dining room</div>
+          <h2 className="h2-sm">Good wood doesn&apos;t hurry, and neither does Papa.</h2>
           <div className="grid gap-[18px] text-[15px] leading-[1.55] text-line">
             {steps.map(([lead, copy], i) => (
               <div key={lead} className="flex gap-[18px]">

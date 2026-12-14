@@ -1,6 +1,6 @@
 # Papa's Woodshop
 
-Marketing and lead-generation site for Papa's Woodshop: dining tables built from reclaimed barn wood in Poughquag, NY. Six static pages, an interactive table builder, and a commission inquiry form. No accounts, cart, or payments.
+Marketing and lead-generation site for Papa's Woodshop: dining tables built from hand-picked wood in Poughquag, NY. Six static pages, an interactive table builder, and a commission inquiry form. No accounts, cart, or payments.
 
 Built with Next.js (App Router), TypeScript, and Tailwind v4. Deployed on Vercel.
 

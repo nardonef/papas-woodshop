@@ -10,13 +10,13 @@ const process = [
   {
     photo: "workshop-planks.jpg",
     title: "Sourcing the wood",
-    copy: "Papa walks the piles from dismantled barns himself. He's picking for color, straight grain, and the character marks: nail holes, saw kerfs, weathering.",
+    copy: "Papa picks every board himself, one at a time. He's looking for color, straight grain, and character: knots, figure, the way the grain moves.",
   },
   {
     photo: "tabletop-placemats.jpg",
     position: "center 40%",
     title: "Milling and matching",
-    copy: "Old nails come out, boards dry to indoor humidity, then get planed flat and jointed. He lays out the top board by board so the grain and color flow across it.",
+    copy: "Boards dry to indoor humidity, then get planed flat and jointed. He lays out the top board by board so the grain and color flow across it.",
   },
   {
     photo: "peg-joint.jpg",
@@ -26,7 +26,7 @@ const process = [
   {
     photo: "round-top.jpg",
     title: "A finish you can live with",
-    copy: "Hand-rubbed oil, several coats. It brings up the grain without hiding the history, and it's easy to touch up at home if life leaves a mark.",
+    copy: "Hand-rubbed oil, several coats. It brings up the grain without hiding the character, and it's easy to touch up at home if life leaves a mark.",
   },
 ];
 
@@ -63,7 +63,7 @@ export default function StoryPage() {
           <div className="mx-auto max-w-[1200px]">
             <div className="mb-12 max-w-[680px]">
               <div className="eyebrow-gold mb-3">The process</div>
-              <h2 className="mb-3.5 font-serif text-[clamp(32px,4vw,48px)] leading-[1.08] font-medium">From an old barn to your dining room</h2>
+              <h2 className="mb-3.5 font-serif text-[clamp(32px,4vw,48px)] leading-[1.08] font-medium">From a hand-picked board to your dining room</h2>
               <p className="text-base leading-[1.6] text-line">
                 There&apos;s no shortcut in any of this. Each step takes the time it takes, and that&apos;s most of why the tables come
                 out the way they do.
@@ -85,16 +85,16 @@ export default function StoryPage() {
         <section className="px-page mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-center gap-[clamp(32px,5vw,72px)] py-[clamp(56px,7vw,96px)]">
           <Photo src="xbase-detail.jpg" alt="X-trestle base with pegged stretcher" sizes="(max-width: 900px) 100vw, 600px" className="aspect-[4/3]" />
           <div className="flex flex-col gap-5">
-            <div className="eyebrow">Why reclaimed</div>
-            <h2 className="font-serif text-[clamp(30px,3.5vw,42px)] leading-[1.1] font-medium">Old-growth wood you can&apos;t buy new</h2>
+            <div className="eyebrow">Why hand-picked</div>
+            <h2 className="font-serif text-[clamp(30px,3.5vw,42px)] leading-[1.1] font-medium">Every board chosen, not just ordered</h2>
             <p className="text-base leading-[1.65] text-muted">
-              Barn timbers were cut from trees that grew slowly for a century or more before they were felled. The grain is tighter
-              and the wood is denser and more stable than anything at a lumberyard today. It has already spent a hundred years
-              moving with the seasons, so it&apos;s done surprising anyone.
+              Papa doesn&apos;t order wood by the truckload. He looks at each board before it comes into the shop, and he passes on
+              anything with twisted grain, hidden checks, or color that won&apos;t sit right next to its neighbors. What makes it
+              to the bench is wood he&apos;d want at his own table.
             </p>
             <p className="text-base leading-[1.65] text-muted">
-              Papa leaves the marks in. A filled nail hole is a nail hole; a knot is a knot. Two tables from the same barn will
-              still look different, and that&apos;s the point.
+              Papa leaves the character in. A knot is a knot, and figure in the grain stays where it grew. Two tables built
+              side by side will still look different, and that&apos;s the point.
             </p>
           </div>
         </section>
