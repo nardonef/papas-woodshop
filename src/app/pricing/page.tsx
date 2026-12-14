@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
+import { Button } from "@/components/Button";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
 import { PageHeader } from "@/components/PageHeader";
-import { Photo } from "@/components/Photo";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Ordering & FAQ" };
+export const metadata: Metadata = { title: "Ordering" };
 
-const cards = [
-  { photo: "round-angle.jpg", title: "Round Pedestal", meta: '48" to 66" diameter · seats 4 to 8' },
-  { photo: "xtrestle-side.jpg", title: "X-Trestle Farm Table", meta: "6 to 8 ft · seats 6 to 10" },
-  { photo: "black-leg-bench.jpg", title: "Farmhouse, Painted Base", meta: "5 to 8 ft · seats 4 to 8 · bench optional" },
+const steps = [
+  ["Tell Papa about your room", "Text, call, or send the inquiry form or a plan from the table builder. Room size and how many you seat is enough to start."],
+  ["Get a quote", "Free, and usually the same day."],
+  ["Reserve with half down", "The deposit holds the wood and your spot on the bench. Papa gives you a real finish date."],
+  ["Papa builds it", "Usually 6 to 10 weeks, depending on the wood in the shop and the tables ahead of yours."],
+  ["Pickup or delivery", "Pay the balance when the table is ready. Pickup in Poughquag is included; delivery is extra, based on distance."],
 ];
 
 const notes = [
   ["What's included", "Design conversation, hand-picked wood, traditional joinery, hand-rubbed finish, and local pickup in Poughquag."],
   ["What moves the price", "Overall size and top thickness, base style, a painted base, a matching bench, and delivery distance."],
-  ["How payment works", "Half down to reserve the wood and a spot on the bench, the balance at pickup or delivery."],
 ];
 
 const faq = [
@@ -28,83 +29,63 @@ const faq = [
   ["Do you make benches or other pieces?", "Matching benches, yes. Other pieces from the same wood are occasionally possible; ask."],
 ];
 
-const quotes = [
-  ["Heavier than anything we've owned. The kids do homework on it, we host on it, and it looks better every year.", "Round pedestal · Katonah"],
-  ["He asked how many we seat at Thanksgiving before he asked anything else. That's who you want building your table.", "X-trestle commission · Yorktown"],
-  ["Delivered it himself, set it in place, and showed us the grain he picked for the top. Our guests always ask about it.", "Farmhouse with bench · Croton"],
-];
-
 export default function PricingPage() {
   return (
     <>
       <Nav />
-      <main>
-        <PageHeader kicker="Ordering" title="How a commission works">
-          Every table is quoted individually because the size, base, and the boards on hand all move the number. Quotes are free
-          and usually same-day.
+      <main id="main">
+        <PageHeader eyebrow="Ordering" title="How a commission works">
+          Every table is quoted individually because the size, the base and the boards on hand all move the number. Here&apos;s how it
+          goes from first message to your dining room.
         </PageHeader>
 
-        <section className="px-page mx-auto max-w-[1200px] pt-2 pb-section">
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-0.5 border border-line bg-line">
-            {cards.map((c) => (
-              <div key={c.title} className="flex flex-col gap-2.5 bg-cream px-7 py-8">
-                <Photo src={c.photo} alt={c.title} sizes="(max-width: 900px) 100vw, 400px" className="mb-2 aspect-[3/2]" />
-                <h3 className="font-serif text-2xl font-medium">{c.title}</h3>
-                <div className="text-sm text-muted">{c.meta}</div>
-              </div>
+        <section aria-label="Steps" className="px-page mx-auto max-w-[1240px]">
+          <ol className="border-t border-rule-strong">
+            {steps.map(([title, copy], i) => (
+              <li key={title} className="grid gap-x-10 gap-y-2 border-b border-rule py-6 md:grid-cols-[48px_minmax(0,1fr)_minmax(0,1.5fr)]">
+                <span className="text-sm text-rust tabular-nums">{i + 1}</span>
+                <h2 className="text-[clamp(22px,2.4vw,28px)] leading-snug">{title}</h2>
+                <p className="text-ink-2">{copy}</p>
+              </li>
             ))}
+          </ol>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={site.smsHref}>Text Papa</Button>
+            <Button href="/contact" variant="secondary">Send an inquiry</Button>
           </div>
-          <div className="mt-10 grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-10 gap-y-6 text-[15px] leading-[1.55] text-muted">
+          <dl className="mt-16 grid gap-x-12 gap-y-8 md:grid-cols-2">
             {notes.map(([title, copy]) => (
-              <div key={title}>
-                <div className="mb-1 font-semibold text-ink">{title}</div>
-                {copy}
+              <div key={title} className="rounded-xl border border-rule-strong bg-card p-6">
+                <dt className="font-medium">{title}</dt>
+                <dd className="mt-2 text-ink-2">{copy}</dd>
               </div>
+            ))}
+          </dl>
+        </section>
+
+        <section className="px-page py-section mx-auto grid max-w-[1240px] gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+          <div>
+            <p className="eyebrow">Questions</p>
+            <h2 className="mt-3 text-[clamp(32px,4vw,48px)] leading-[1.08] tracking-[-0.02em]">Delivery, lead time, care</h2>
+            <p className="mt-4 text-ink-2">
+              Anything not answered here, <a href={site.phoneHref} className="text-ink underline decoration-rule-strong underline-offset-4 hover:decoration-rust">call or text Papa</a>.
+              He&apos;d rather talk than type.
+            </p>
+          </div>
+          <div className="border-t border-rule-strong">
+            {faq.map(([q, a]) => (
+              <details key={q} className="group border-b border-rule">
+                <summary className="flex items-center justify-between gap-6 rounded-lg py-5 text-[19px] transition-colors duration-150 hover:text-rust">
+                  <span>{q}</span>
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" className="flex-none text-ink-2 transition-transform duration-200 ease-out group-open:rotate-45">
+                    <path d="M8 2v12M2 8h12" />
+                  </svg>
+                </summary>
+                <p className="max-w-[60ch] pb-6 text-ink-2">{a}</p>
+              </details>
             ))}
           </div>
         </section>
-
-        <section className="px-page py-section bg-cream-2">
-          <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-[clamp(32px,5vw,72px)]">
-            <div>
-              <div className="eyebrow mb-3">Questions</div>
-              <h2 className="h2 mb-4">Delivery, lead time, care</h2>
-              <p className="text-base leading-[1.6] text-muted">
-                Anything not answered here,{" "}
-                <a href={site.phoneHref} className="border-b border-ink text-ink">call or text Papa</a>. He&apos;d rather talk than type.
-              </p>
-            </div>
-            <div className="flex flex-col border-t border-ink">
-              {faq.map(([q, a]) => (
-                <details key={q} className="group border-b border-line-2">
-                  <summary className="flex justify-between gap-5 py-5 font-serif text-xl">
-                    <span>{q}</span>
-                    <span className="text-2xl leading-none text-gold transition-transform duration-150 group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="mb-5 text-[15px] leading-[1.6] text-muted">{a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {site.showTestimonials && (
-          <section className="px-page py-section mx-auto max-w-[1200px]">
-            <div className="mb-10 text-center">
-              <div className="font-script text-[30px] text-gold">From the families</div>
-              <h2 className="h2-sm mt-1">What owners say</h2>
-              <div className="mt-2.5 font-mono text-xs text-faint">sample quotes, replace with real Marketplace reviews</div>
-            </div>
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
-              {quotes.map(([quote, who]) => (
-                <div key={who} className="border-t-[3px] border-gold pt-7">
-                  <p className="mb-4 font-serif text-[21px] leading-[1.45] italic">{quote}</p>
-                  <div className="text-xs tracking-[.14em] uppercase text-muted">{who}</div>
-                </div>
-              ))}
-            </div>
-          </section>
-        )}
       </main>
       <Footer />
     </>

@@ -3,67 +3,65 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { buttonClass } from "@/components/Button";
 import { navLinks, site } from "@/lib/site";
 
-export function Nav({ onHero = false }: { onHero?: boolean }) {
+export function Nav() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const linkCls = (href: string) =>
-    `border-b-2 pb-[3px] ${path === href ? "border-gold" : "border-transparent"}`;
 
   return (
-    <header className={`relative ${onHero ? "text-cream" : "border-b border-line"}`}>
-      <div className="px-page flex items-center justify-between gap-4 py-[22px]">
-        <Link href="/" className="flex flex-col leading-none">
-          <span className="font-serif text-[19px] font-semibold tracking-[.06em] sm:text-[22px]">PAPA&apos;S WOODSHOP</span>
-          <span className={`mt-1.5 text-[10px] tracking-[.22em] ${onHero ? "text-gold" : "text-gold-muted"}`}>
-            HANDCRAFTED FURNITURE
-          </span>
+    <header className="relative border-b border-rule bg-paper">
+      <div className="px-page mx-auto flex h-16 max-w-[1240px] items-center justify-between gap-4">
+        <Link href="/" className="flex items-baseline gap-3">
+          <span className="font-serif text-[19px] leading-none font-medium whitespace-nowrap min-[400px]:text-[22px]">Papa&apos;s Woodshop</span>
+          <span className="hidden text-[13px] text-muted lg:inline">{site.location}</span>
         </Link>
-        <nav className="hidden gap-[clamp(16px,3vw,36px)] text-[13px] font-medium uppercase tracking-[.1em] nav:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 text-[15px] nav:flex">
           {navLinks.map(([href, label]) => (
-            <Link key={href} href={href} className={linkCls(href)}>{label}</Link>
+            <Link
+              key={href}
+              href={href}
+              aria-current={path === href ? "page" : undefined}
+              className="whitespace-nowrap underline-offset-[6px] transition-colors duration-150 ease-out hover:text-rust aria-[current=page]:underline aria-[current=page]:decoration-rust aria-[current=page]:decoration-2"
+            >
+              {label}
+            </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
-          {onHero ? (
-            <Link
-              href="/contact"
-              className="hidden border border-gold px-5 py-[11px] text-xs font-semibold uppercase tracking-[.12em] nav:inline-block"
-            >
-              Commission a table
-            </Link>
-          ) : (
-            <a href={site.phoneHref} className="hidden text-[13px] font-semibold sm:block">{site.phoneDisplay}</a>
-          )}
+        <div className="flex items-center gap-2">
+          <a href={site.smsHref} aria-label="Text Papa" className={buttonClass("primary", "sm", "nav:hidden")}>
+            Text<span className="max-[359px]:hidden"> Papa</span>
+          </a>
+          <a href={site.phoneHref} className="hidden text-[15px] whitespace-nowrap tabular-nums nav:block">{site.phoneDisplay}</a>
           <button
             type="button"
             aria-expanded={open}
+            aria-controls="mobile-menu"
             aria-label="Menu"
             onClick={() => setOpen((o) => !o)}
-            className="flex h-11 w-11 items-center justify-center nav:hidden"
+            className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg nav:hidden"
           >
-            <span className="flex w-5 flex-col gap-[5px]">
-              <span className="h-[1.5px] bg-current" />
-              <span className="h-[1.5px] bg-current" />
-              <span className="h-[1.5px] bg-current" />
-            </span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              {open ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 6h14M3 10h14M3 14h14" />}
+            </svg>
           </button>
         </div>
       </div>
       {open && (
-        <nav
-          className={`px-page absolute inset-x-0 top-full z-20 flex flex-col border-t border-line text-[13px] font-medium uppercase tracking-[.1em] shadow-xl nav:hidden ${
-            onHero ? "bg-green-deep" : "bg-cream"
-          }`}
-        >
+        <nav id="mobile-menu" aria-label="Main" className="px-page absolute inset-x-0 top-full z-20 border-b border-rule bg-paper pb-4 shadow-[0_8px_24px_rgba(0,0,0,0.06)] nav:hidden">
           {navLinks.map(([href, label]) => (
-            <Link key={href} href={href} className={`border-b border-line/40 py-4 ${path === href ? "text-gold" : ""}`}>
+            <Link
+              key={href}
+              href={href}
+              aria-current={path === href ? "page" : undefined}
+              onClick={() => setOpen(false)}
+              className="flex h-12 items-center border-b border-rule text-[17px] aria-[current=page]:text-rust"
+            >
               {label}
             </Link>
           ))}
-          <Link href="/contact" className="border-b border-line/40 py-4">Commission a table</Link>
-          <a href={site.phoneHref} className="py-4 text-gold">Call or text {site.phoneDisplay}</a>
+          <a href={site.phoneHref} className="flex h-12 items-center text-[17px] tabular-nums">Call {site.phoneDisplay}</a>
         </nav>
       )}
     </header>

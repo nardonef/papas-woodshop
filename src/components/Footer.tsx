@@ -1,65 +1,33 @@
 import Link from "next/link";
 import { navLinks, site } from "@/lib/site";
 
-const heading = "mb-2.5 text-xs font-semibold uppercase tracking-[.1em] text-cream";
-
-export function Footer({ full = false, tagline = false }: { full?: boolean; tagline?: boolean }) {
-  if (!full) {
-    return (
-      <footer className="px-page flex flex-wrap items-start justify-between gap-8 bg-green py-12 text-sm leading-[1.7] text-line">
-        <div>
-          <div className="font-serif text-[22px] font-semibold tracking-[.06em] text-cream">PAPA&apos;S WOODSHOP</div>
-          {tagline ? (
-            <div className="font-script text-[22px] text-gold">{site.tagline}</div>
-          ) : (
-            <div className="mt-1.5 text-faint">{site.location} · Local pickup, delivery for a fee</div>
-          )}
-        </div>
-        <div className="flex flex-wrap gap-12">
-          <div>
-            <a href={site.phoneHref} className="text-cream">{site.phoneDisplay}</a>
-            <br />
-            <span className="text-faint">call or text</span>
-          </div>
-          <div>
-            <a href={site.emailHref} className="text-cream">{site.email}</a>
-            <br />
-            <a href={site.marketplaceUrl} className="text-faint">Facebook Marketplace</a>
-          </div>
-        </div>
-      </footer>
-    );
-  }
+export function Footer() {
   return (
-    <footer className="px-page grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-10 bg-green-deep py-[clamp(40px,5vw,56px)] text-sm leading-[1.7] text-line">
-      <div>
-        <div className="font-serif text-[22px] font-semibold tracking-[.06em] text-cream">PAPA&apos;S WOODSHOP</div>
-        <div className="mt-1.5 font-script text-2xl text-gold">{site.tagline}</div>
-        <div className="mt-[18px] text-faint">
-          {site.location}
-          <br />
-          Local pickup · Delivery available for a fee
+    <footer className="on-dark bg-night text-[15px] text-night-text">
+      <div className="px-page mx-auto grid max-w-[1240px] gap-10 py-16 sm:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <div className="font-serif text-[26px] leading-tight text-card">Papa&apos;s Woodshop</div>
+          <p className="mt-3 max-w-[32ch]">Solid wood dining tables, built one at a time in {site.location}.</p>
+          <p className="mt-3">Local pickup included · delivery for a fee</p>
         </div>
-      </div>
-      <div>
-        <div className={heading}>Contact</div>
-        <a href={site.phoneHref}>{site.phoneDisplay} · call or text</a>
-        <br />
-        <a href={site.emailHref}>{site.email}</a>
-      </div>
-      <div>
-        <div className={heading}>Explore</div>
-        <Link href="/">Home</Link>
-        {navLinks.map(([href, label]) => (
-          <span key={href}>
-            <br />
-            <Link href={href}>{label}</Link>
-          </span>
-        ))}
-      </div>
-      <div>
-        <div className={heading}>Elsewhere</div>
-        <a href={site.marketplaceUrl}>Facebook Marketplace</a>
+        <div>
+          <h2 className="font-sans text-sm font-medium text-card">Get in touch</h2>
+          <ul className="mt-3 flex flex-col gap-2">
+            <li><a href={site.smsHref} className="hover:text-card">Text {site.phoneDisplay}</a></li>
+            <li><a href={site.phoneHref} className="hover:text-card">Call {site.phoneDisplay}</a></li>
+            <li><a href={site.emailHref} className="[overflow-wrap:anywhere] hover:text-card">{site.email}</a></li>
+            {site.marketplaceUrl && <li><a href={site.marketplaceUrl} className="hover:text-card">Facebook Marketplace</a></li>}
+          </ul>
+        </div>
+        <div>
+          <h2 className="font-sans text-sm font-medium text-card">Pages</h2>
+          <ul className="mt-3 flex flex-col gap-2">
+            <li><Link href="/" className="hover:text-card">Home</Link></li>
+            {navLinks.map(([href, label]) => (
+              <li key={href}><Link href={href} className="hover:text-card">{label}</Link></li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   );

@@ -7,46 +7,47 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = { title: "Contact" };
 
 const ways = [
-  { href: site.phoneHref, label: "Call", value: site.phoneDisplay },
-  { href: site.smsHref, label: "Text", value: "Send a photo of your space" },
-  { href: site.emailHref, label: "Email", value: site.email },
-  { href: site.marketplaceUrl, label: "Facebook Marketplace", value: "See current listings" },
+  { href: site.smsHref, label: "Text", value: site.phoneDisplay, note: "Send a photo of your space" },
+  { href: site.phoneHref, label: "Call", value: site.phoneDisplay, note: "" },
+  { href: site.emailHref, label: "Email", value: site.email, note: "" },
+  ...(site.marketplaceUrl ? [{ href: site.marketplaceUrl, label: "Facebook Marketplace", value: "Current listings", note: "" }] : []),
 ];
 
 export default function ContactPage() {
   return (
     <>
       <Nav />
-      <main className="px-page mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] items-start gap-[clamp(40px,6vw,96px)] py-[clamp(48px,7vw,88px)]">
-        <div className="flex flex-col gap-7">
-          <div>
-            <div className="kicker">Let&apos;s make it yours.</div>
-            <h1 className="mt-1.5 mb-[18px] font-serif text-[clamp(40px,4.8vw,60px)] leading-[1.02] font-medium tracking-[-.01em]">Tell Papa about your room</h1>
-            <p className="text-[17px] leading-[1.6] text-muted">
-              A few details is all it takes to start. He&apos;ll call or write back within a day or two with questions and a quote.
-              No obligation.
-            </p>
-          </div>
-          <div className="grid gap-0.5 border border-line bg-line">
+      <main id="main" className="px-page mx-auto grid max-w-[1240px] items-start gap-12 pt-16 pb-section sm:pt-24 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
+          <p className="eyebrow">Contact</p>
+          <h1 className="mt-3 text-[clamp(40px,5vw,60px)] leading-[1.05] tracking-[-0.02em]">Tell Papa about your room</h1>
+          <p className="mt-5 text-lg text-ink-2">
+            A few details is all it takes to start. He&apos;ll call or write back within a day or two with questions and a quote. No
+            obligation.
+          </p>
+          <ul className="mt-8 overflow-hidden rounded-2xl border border-rule-strong bg-card">
             {ways.map((w) => (
-              <a key={w.label} href={w.href} className="flex items-center justify-between gap-4 bg-white px-[22px] py-5">
-                <div className="min-w-0">
-                  <div className="mb-1 text-[11px] tracking-[.16em] uppercase text-muted">{w.label}</div>
-                  <div className="font-serif text-[22px] [overflow-wrap:anywhere]">{w.value}</div>
-                </div>
-                <span className="text-[22px] text-gold">→</span>
-              </a>
+              <li key={w.label} className="border-rule not-last:border-b">
+                <a href={w.href} className="group flex items-center justify-between gap-4 px-5 py-4 transition-colors duration-150 hover:bg-raised">
+                  <span className="min-w-0">
+                    <span className="block text-[13px] text-muted">{w.label}</span>
+                    <span className="block font-serif text-[22px] leading-snug tabular-nums [overflow-wrap:anywhere]">{w.value}</span>
+                    {w.note && <span className="block text-sm text-ink-2">{w.note}</span>}
+                  </span>
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.5" className="flex-none text-ink-2 transition-transform duration-150 group-hover:translate-x-0.5">
+                    <path d="M3 9h12M10 4l5 5-5 5" />
+                  </svg>
+                </a>
+              </li>
             ))}
-          </div>
-          <div className="text-sm leading-[1.6] text-muted">
-            Poughquag, New York. Local pickup included; delivery available for an additional fee.
-          </div>
+          </ul>
+          <p className="mt-5 text-sm text-ink-2">{site.location}. Local pickup included; delivery available for an additional fee.</p>
         </div>
-        <div className="border border-line bg-white p-[clamp(24px,3.5vw,40px)]">
+        <div className="rounded-2xl border border-rule-strong bg-card p-6 sm:p-10">
           <InquiryForm />
         </div>
       </main>
-      <Footer tagline />
+      <Footer />
     </>
   );
 }

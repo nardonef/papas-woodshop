@@ -33,7 +33,7 @@ The inquiry form on `/contact` posts to [Web3Forms](https://web3forms.com), whic
 
 All of these live in one place so they are easy to update:
 
-- `src/lib/site.ts`: phone, email, Facebook Marketplace URL (currently the generic Marketplace page), and the `showTestimonials` flag: currently `false` because the quotes in the design are samples. Flip to `true` after replacing them in `src/app/page.tsx` and `src/app/pricing/page.tsx`.
-- `src/app/story/page.tsx`: the portrait slot is a striped placeholder. Drop a photo into `public/photos/` and replace the placeholder `div` with a `<Photo>`.
+- `src/lib/site.ts`: phone, email, Facebook Marketplace URL (empty, which hides every Marketplace link; set it to Papa's listing URL to show them), and the `showTestimonials` flag: currently `false` because the quotes in the design are samples. Flip to `true` after replacing them in `src/app/page.tsx`.
+- `src/app/story/page.tsx`: the top image is a shop photo standing in for a portrait of Papa. Drop a portrait into `public/photos/` and point that `<Photo>` at it.
 
 Photos live in `public/photos/` and are served through `next/image`.

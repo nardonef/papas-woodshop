@@ -6,8 +6,8 @@ export const site = {
   smsHref: "sms:9142821270",
   email: "mike.ryan50@gmail.com",
   emailHref: "mailto:mike.ryan50@gmail.com",
-  // TODO: replace with Papa's actual Marketplace listing URL
-  marketplaceUrl: "https://www.facebook.com/marketplace/",
+  // Marketplace links stay hidden until this is Papa's own listing URL
+  marketplaceUrl: "",
   location: "Poughquag, NY",
   // Sample quotes only; flip on once real reviews are in
   showTestimonials: false,
@@ -15,8 +15,8 @@ export const site = {
 
 export const navLinks = [
   ["/tables", "Tables"],
-  ["/build", "Build yours"],
-  ["/story", "Our Story"],
-  ["/pricing", "Ordering & FAQ"],
+  ["/build", "Plan a table"],
+  ["/story", "About Papa"],
+  ["/pricing", "Ordering"],
   ["/contact", "Contact"],
 ] as const;

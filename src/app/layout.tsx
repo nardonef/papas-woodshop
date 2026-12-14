@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
-import { Caveat, Playfair_Display, Work_Sans } from "next/font/google";
+import { Instrument_Sans, Newsreader } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-playfair",
-});
-const workSans = Work_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-work-sans" });
-const caveat = Caveat({ subsets: ["latin"], weight: ["500", "600"], variable: "--font-caveat" });
+const newsreader = Newsreader({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-newsreader" });
+const instrument = Instrument_Sans({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-instrument" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -24,8 +18,16 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${playfair.variable} ${workSans.variable} ${caveat.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${newsreader.variable} ${instrument.variable}`}>
+      <body>
+        <a
+          href="#main"
+          className="sr-only rounded-lg bg-ink px-4 py-2 text-card focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+        >
+          Skip to content
+        </a>
+        {children}
+      </body>
     </html>
   );
 }
