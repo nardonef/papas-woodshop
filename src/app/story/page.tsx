@@ -51,12 +51,15 @@ export default function StoryPage() {
               <Button href="/tables" variant="outline">See his tables</Button>
             </div>
           </div>
-          {/* Portrait slot: swap for a Photo once Papa's shop portrait exists */}
-          <div className="relative min-h-[420px] bg-[repeating-linear-gradient(135deg,#e6dfd0_0_12px,#ebe3d4_12px_24px)]">
-            <div className="absolute inset-0 flex items-center justify-center p-6 text-center">
-              <span className="border border-dashed border-faint bg-cream px-3.5 py-2.5 font-mono text-[13px] text-muted">portrait of Papa in the shop</span>
-            </div>
-          </div>
+          {/* TODO: swap for a portrait of Papa in the shop once one exists */}
+          <Photo
+            src="xtrestle-chandelier.jpg"
+            alt="Reclaimed-wood X-trestle table under a chandelier"
+            position="center 70%"
+            priority
+            sizes="(max-width: 700px) 100vw, 50vw"
+            className="min-h-[420px]"
+          />
         </section>
 
         <section className="px-page bg-green-deep py-[clamp(56px,7vw,96px)] text-cream">
