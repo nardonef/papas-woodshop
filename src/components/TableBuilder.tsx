@@ -24,7 +24,7 @@ const bases: { id: BaseColor; title: string; meta: string; dot: string }[] = [
 ];
 
 const oils: { id: Oil; title: string; meta: string; photo: string; position?: string }[] = [
-  { id: "natural", title: "Natural oil", meta: "Pale, shows the grey weathering", photo: "round-top.jpg" },
+  { id: "natural", title: "Natural oil", meta: "Pale, shows the natural grain", photo: "round-top.jpg" },
   { id: "warm", title: "Warm oil", meta: "Deeper amber, more contrast", photo: "black-leg-garland.jpg", position: "center 45%" },
 ];
 
