@@ -34,7 +34,7 @@ export default function ContactPage() {
                   <div className="mb-1 text-[11px] tracking-[.16em] uppercase text-muted">{w.label}</div>
                   <div className="font-serif text-[22px] [overflow-wrap:anywhere]">{w.value}</div>
                 </div>
-                <span className="text-[22px] text-gold">→</span>
+                <span aria-hidden="true" className="text-[22px] text-gold-muted">→</span>
               </a>
             ))}
           </div>

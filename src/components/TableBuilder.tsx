@@ -32,7 +32,7 @@ function Step({ n, title, children }: { n: string; title: string; children: Reac
   return (
     <div>
       <div className="mb-4 flex items-baseline gap-3.5">
-        <span className="font-serif text-[26px] text-gold">{n}</span>
+        <span className="font-serif text-[26px] text-gold-muted">{n}</span>
         <h2 className="font-serif text-2xl font-medium">{title}</h2>
       </div>
       {children}
@@ -50,7 +50,7 @@ function Slider({
         <span className="font-serif text-xl">{display}</span>
       </div>
       <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} />
-      <div className="flex justify-between text-[11px] text-faint"><span>{lo}</span><span>{hi}</span></div>
+      <div className="flex justify-between text-xs text-muted"><span>{lo}</span><span>{hi}</span></div>
     </label>
   );
 }
@@ -62,7 +62,7 @@ function Extra({ title, meta, on, onClick }: { title: string; meta: string; on: 
         <span className="block text-[15px] font-semibold">{title}</span>
         <span className="mt-0.5 block text-[13px] text-muted">{meta}</span>
       </span>
-      <span className={`text-xs font-semibold uppercase tracking-[.1em] ${on ? "text-green" : "text-gold"}`}>{on ? "Added" : "Add"}</span>
+      <span className={`text-xs font-semibold uppercase tracking-[.1em] ${on ? "text-green" : "text-muted"}`}>{on ? "Added ✓" : "Add"}</span>
     </button>
   );
 }
@@ -162,7 +162,7 @@ export function TableBuilder() {
         <div className="bg-white px-6 pt-6 pb-4">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-xs font-semibold uppercase tracking-[.16em] text-muted">Plan view</span>
-            <span className="text-xs text-faint">chairs shown 20 in wide</span>
+            <span className="text-xs text-muted">chairs shown 20 in wide</span>
           </div>
           <div
             ref={planRef}

@@ -21,7 +21,7 @@ const steps = [
 export default function Home() {
   return (
     <>
-      <section className="relative flex min-h-[min(92vh,860px)] flex-col text-cream">
+      <section className="relative flex min-h-[min(92vh,860px)] flex-col text-cream [--focus-ring:var(--color-cream)]">
         <Photo src="round-windsor.jpg" alt="Round reclaimed-wood table with black Windsor chairs" position="center 60%" priority className="absolute inset-0" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,42,31,.6)_0%,rgba(22,42,31,.2)_35%,rgba(22,42,31,.88)_100%)]" />
         <div className="relative">
