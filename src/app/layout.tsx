@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000",
   ),
-  title: { default: `${site.name} · Reclaimed barn wood dining tables`, template: `%s · ${site.name}` },
+  title: { default: `${site.name} · Hand-picked wood dining tables`, template: `%s · ${site.name}` },
   description:
-    "Dining tables made from reclaimed barn wood, hand-built one at a time in Poughquag, NY. In-stock tables and built-to-order commissions.",
+    "Dining tables made from hand-picked wood, hand-built one at a time in Poughquag, NY. In-stock tables and built-to-order commissions.",
   openGraph: { images: ["/photos/round-windsor.jpg"] },
 };
 

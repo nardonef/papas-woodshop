@@ -16,14 +16,14 @@ const steps = [
 ];
 
 const notes = [
-  ["What's included", "Design conversation, hand-picked reclaimed wood, traditional joinery, hand-rubbed finish, and local pickup in Poughquag."],
+  ["What's included", "Design conversation, hand-picked wood, traditional joinery, hand-rubbed finish, and local pickup in Poughquag."],
   ["What moves the price", "Overall size and top thickness, base style, a painted base, a matching bench, and delivery distance."],
 ];
 
 const faq = [
   ["How long does a table take?", "Usually 6 to 10 weeks from deposit. It depends on the wood already in the shop and how many tables are ahead of yours. Papa will give you a real date when you order, not a guess."],
   ["Do you deliver?", "Local pickup in Poughquag is included. Delivery within the Hudson Valley, NYC, and nearby Connecticut is available for an additional fee based on distance. Papa brings the table in and sets it where you want it."],
-  ["What wood is it, exactly?", "Reclaimed barn wood. Species varies by barn; Papa can tell you what a specific table is made from. All of it is old-growth, dense, and long since done moving."],
+  ["What wood is it, exactly?", "Solid wood that Papa picks board by board. Species varies from table to table; Papa can tell you exactly what a specific table is made from."],
   ["How do I care for it?", "Wipe with a damp cloth, dry it, and skip harsh cleaners. Use trivets under hot pans. Once a year or so, a light coat of the same oil finish brings it back. Papa will send you home with instructions and can supply the oil."],
   ["Can you match a size or a chair I already have?", "Yes. Send room measurements, how many you seat day-to-day and at a holiday, and photos of your chairs. Height, overhang and leg placement are worked out to fit them."],
   ["Do you make benches or other pieces?", "Matching benches, yes. Other pieces from the same wood are occasionally possible; ask."],
@@ -32,7 +32,7 @@ const faq = [
 const quotes = [
   ["Heavier than anything we've owned. The kids do homework on it, we host on it, and it looks better every year.", "Round pedestal · Katonah"],
   ["He asked how many we seat at Thanksgiving before he asked anything else. That's who you want building your table.", "X-trestle commission · Yorktown"],
-  ["Delivered it himself, set it in place, and showed us the nail holes from the barn. Our guests always ask about it.", "Farmhouse with bench · Croton"],
+  ["Delivered it himself, set it in place, and showed us the grain he picked for the top. Our guests always ask about it.", "Farmhouse with bench · Croton"],
 ];
 
 export default function PricingPage() {

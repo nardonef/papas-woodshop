@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Tables" };
 const specs = [
   ["Diameter", "60 inches", true],
   ["Height", "30 inches", true],
-  ["Top", '2" solid reclaimed wood', false],
+  ["Top", '2" solid hand-picked wood', false],
   ["Finish", "Natural, hand-rubbed", false],
 ] as const;
 
@@ -31,7 +31,7 @@ const styles = [
   {
     photo: "black-leg-bench.jpg",
     title: "Farmhouse, Painted Base",
-    copy: "Tapered four-leg base painted black (or the color you choose) under a natural reclaimed top. Reads a little more modern; pairs well with a bench.",
+    copy: "Tapered four-leg base painted black (or the color you choose) under a natural wood top. Reads a little more modern; pairs well with a bench.",
     meta: "5 to 8 ft · seats 4 to 8 · matching bench available",
   },
 ];
@@ -77,7 +77,7 @@ export default function TablesPage() {
               </div>
               <h3 className="font-serif text-[clamp(28px,3vw,38px)] leading-[1.1] font-medium">60&quot; Round Trestle Dining Table</h3>
               <p className="text-base leading-[1.6] text-muted">
-                A thick round top on a heavy scrolled trestle base, all reclaimed barn wood with a natural hand-rubbed finish.
+                A thick round top on a heavy scrolled trestle base, all hand-picked wood with a natural hand-rubbed finish.
                 Traditional joinery throughout. Seats four comfortably, six at a holiday.
               </p>
               <div className="grid grid-cols-2 gap-x-6 gap-y-3 border-t border-line pt-5 text-sm leading-normal">
