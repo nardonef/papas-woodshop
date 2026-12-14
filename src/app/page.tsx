@@ -146,7 +146,10 @@ export default function Home() {
             tops, honest joints, and wood with a story. He sold the first few on Facebook Marketplace. The families who bought
             them keep sending photos.
           </p>
-          <Button href="/story" variant="text" className="self-start">Meet Papa</Button>
+          <div className="flex flex-wrap gap-x-8 gap-y-4">
+            <Button href="/tables#past-builds" variant="text">See their photos</Button>
+            <Button href="/story" variant="text">Meet Papa</Button>
+          </div>
         </div>
       </section>
 

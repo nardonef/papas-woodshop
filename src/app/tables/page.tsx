@@ -125,7 +125,7 @@ export default function TablesPage() {
           </div>
         </section>
 
-        <section className="px-page py-section mx-auto max-w-[1200px]">
+        <section id="past-builds" className="px-page py-section mx-auto max-w-[1200px] scroll-mt-4">
           <div className="mb-7 flex flex-wrap items-baseline justify-between gap-3">
             <h2 className="font-serif text-[clamp(28px,3.5vw,36px)] font-medium">Past builds, at home</h2>
             <span className="text-sm text-muted">Photos from the families who own them</span>

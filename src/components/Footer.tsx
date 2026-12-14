@@ -23,8 +23,12 @@ export function Footer({ full = false, tagline = false }: { full?: boolean; tagl
           </div>
           <div>
             <a href={site.emailHref} className="text-cream">{site.email}</a>
-            <br />
-            <a href={site.marketplaceUrl} className="text-faint">Facebook Marketplace</a>
+            {site.marketplaceUrl && (
+              <>
+                <br />
+                <a href={site.marketplaceUrl} className="text-faint">Facebook Marketplace</a>
+              </>
+            )}
           </div>
         </div>
       </footer>
@@ -57,10 +61,12 @@ export function Footer({ full = false, tagline = false }: { full?: boolean; tagl
           </span>
         ))}
       </div>
-      <div>
-        <div className={heading}>Elsewhere</div>
-        <a href={site.marketplaceUrl}>Facebook Marketplace</a>
-      </div>
+      {site.marketplaceUrl && (
+        <div>
+          <div className={heading}>Elsewhere</div>
+          <a href={site.marketplaceUrl}>Facebook Marketplace</a>
+        </div>
+      )}
     </footer>
   );
 }

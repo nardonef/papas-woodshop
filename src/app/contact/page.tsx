@@ -10,7 +10,7 @@ const ways = [
   { href: site.phoneHref, label: "Call", value: site.phoneDisplay },
   { href: site.smsHref, label: "Text", value: "Send a photo of your space" },
   { href: site.emailHref, label: "Email", value: site.email },
-  { href: site.marketplaceUrl, label: "Facebook Marketplace", value: "See current listings" },
+  ...(site.marketplaceUrl ? [{ href: site.marketplaceUrl, label: "Facebook Marketplace", value: "See current listings" }] : []),
 ];
 
 export default function ContactPage() {
