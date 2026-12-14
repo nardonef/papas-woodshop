@@ -16,7 +16,7 @@ export const site = {
 export const navLinks = [
   ["/tables", "Tables"],
   ["/build", "Build yours"],
-  ["/story", "Our Story"],
+  ["/story", "Our story"],
   ["/pricing", "Ordering & FAQ"],
   ["/contact", "Contact"],
 ] as const;

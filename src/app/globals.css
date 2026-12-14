@@ -11,6 +11,7 @@
   --color-gold: #c49a4a;
   /* gold fails contrast on light surfaces; use gold-ink there */
   --color-gold-ink: #7f5d1e;
+  --color-gold-deep: #ad8538;
   --color-ink: #1c1a17;
   --color-muted: #5c574d;
   --color-faint: #a9a294;
@@ -23,7 +24,7 @@
   --font-sans: var(--font-work-sans), system-ui, sans-serif;
   --font-script: var(--font-caveat), cursive;
 
-  --breakpoint-nav: 45rem;
+  --breakpoint-nav: 60rem;
   --breakpoint-wide: 56.25rem;
 
   --spacing-page: clamp(20px, 5vw, 56px);
@@ -52,7 +53,7 @@
     color: var(--color-ink);
     background: var(--color-paper);
     border: 1px solid var(--color-field);
-    padding: 13px 14px;
+    padding: 12px 16px;
     width: 100%;
     border-radius: 0;
   }
@@ -66,31 +67,17 @@
 }
 
 @utility eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--color-green);
 }
 @utility eyebrow-gold {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--color-gold);
 }
 @utility on-dark {
   --link-hover: var(--color-gold);
-}
-@utility kicker {
-  font-family: var(--font-script);
-  color: var(--color-gold-ink);
-  font-size: 32px;
-}
-@utility micro {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 @utility h1-sub {
   font-family: var(--font-serif);

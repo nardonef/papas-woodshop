@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { buttonClass } from "@/components/Button";
 import { site } from "@/lib/site";
 
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-const labelCls = "flex flex-col gap-1.5 text-xs font-semibold tracking-[.1em] uppercase text-muted";
-const row = "grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-3.5";
+const labelCls = "flex flex-col gap-2 text-sm font-medium text-muted";
+const row = "grid grid-cols-[repeat(auto-fit,minmax(200px,1fr))] gap-4";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -61,13 +62,13 @@ export function InquiryForm() {
   if (status === "sent") {
     return (
       <div ref={thanksRef} tabIndex={-1} className="flex flex-col gap-4 py-5 text-center outline-none">
-        <div className="font-script text-[40px] text-gold-ink">Thank you, {firstName}.</div>
+        <div className="font-medium text-green">Thank you, {firstName}</div>
         <div className="font-serif text-[26px] leading-[1.3]">Papa has your note and will be in touch within a day or two.</div>
         <p className="text-[15px] leading-[1.6] text-muted">
           In the meantime, <Link href="/tables" className="border-b border-ink text-ink">look through the tables</Link> or text a photo
           of your room to {site.phoneDisplay}.
         </p>
-        <button type="button" onClick={() => setStatus("idle")} className="mt-2 text-[13px] font-semibold tracking-[.1em] uppercase text-green">
+        <button type="button" onClick={() => setStatus("idle")} className="mt-2 self-center text-sm font-medium text-green transition-colors duration-150 ease-out hover:text-green-deep">
           Send another
         </button>
       </div>
@@ -75,7 +76,7 @@ export function InquiryForm() {
   }
 
   return (
-    <form onSubmit={submit} noValidate className="flex flex-col gap-[18px]">
+    <form onSubmit={submit} noValidate className="flex flex-col gap-5">
       <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
         <div className="font-serif text-[26px]">Commission inquiry</div>
         <span className="text-[13px] text-muted">* Required</span>
@@ -131,10 +132,10 @@ export function InquiryForm() {
           <a href={site.emailHref} className="border-b border-current">{site.email}</a>.
         </div>
       )}
-      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-4">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
         <span className="text-[13px] text-muted">Photos of your space help. Text them to {site.phoneDisplay}.</span>
         {ACCESS_KEY ? (
-          <button type="submit" disabled={status === "sending"} className="bg-green px-7 py-[15px] text-[13px] font-semibold tracking-[.1em] uppercase text-cream disabled:opacity-60">
+          <button type="submit" disabled={status === "sending"} className={buttonClass("green", "disabled:opacity-60")}>
             {status === "sending" ? "Sending…" : "Send to Papa"}
           </button>
         ) : (
