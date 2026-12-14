@@ -1,26 +1,21 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { buttonClass } from "@/components/Button";
 import { Photo } from "@/components/Photo";
-import { derive, initialState, type BaseColor, type BuilderState, type Oil, type Style } from "@/lib/builder";
-
-const ON = "border-green";
-const OFF = "border-line";
-const sel = (on: boolean) => `border-2 bg-white text-left ${on ? ON : OFF}`;
-// Widest plan-view content: 10 ft table plus end chairs.
-const PLAN_W = 362;
-const PLAN_H = 340;
+import { PlanDrawing } from "@/components/PlanDrawing";
+import { baseColorHex, derive, initialState, type BaseColor, type BuilderState, type Oil, type Style } from "@/lib/builder";
 
 const styles: { id: Style; title: string; meta: string; photo: string; position?: string }[] = [
-  { id: "trestle", title: "X-Trestle", meta: "Rectangular · pegged stretcher", photo: "xbase-detail.jpg" },
-  { id: "round", title: "Round Pedestal", meta: "Round · scrolled four-arm base", photo: "round-base.jpg" },
-  { id: "farmhouse", title: "Farmhouse", meta: "Rectangular · tapered four legs", photo: "black-leg-portrait.jpg", position: "center 42%" },
+  { id: "trestle", title: "X-Trestle", meta: "Rectangular, pegged stretcher", photo: "xbase-detail.jpg" },
+  { id: "round", title: "Round pedestal", meta: "Round, four-arm base", photo: "round-base.jpg" },
+  { id: "farmhouse", title: "Farmhouse", meta: "Rectangular, four legs", photo: "black-leg-portrait.jpg", position: "center 42%" },
 ];
 
-const bases: { id: BaseColor; title: string; meta: string; dot: string }[] = [
-  { id: "natural", title: "Natural", meta: "Same wood as the top", dot: "bg-[#d2a86a]" },
-  { id: "black", title: "Black", meta: "Painted, satin", dot: "bg-ink" },
-  { id: "white", title: "White", meta: "Painted, satin", dot: "bg-cream border border-line" },
+const bases: { id: BaseColor; title: string; meta: string }[] = [
+  { id: "natural", title: "Natural", meta: "Same wood as the top" },
+  { id: "black", title: "Black", meta: "Painted, satin" },
+  { id: "white", title: "White", meta: "Painted, satin" },
 ];
 
 const oils: { id: Oil; title: string; meta: string; photo: string; position?: string }[] = [
@@ -28,15 +23,20 @@ const oils: { id: Oil; title: string; meta: string; photo: string; position?: st
   { id: "warm", title: "Warm oil", meta: "Deeper amber, more contrast", photo: "black-leg-garland.jpg", position: "center 45%" },
 ];
 
-function Step({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
+const option = (on: boolean) =>
+  `rounded-xl border bg-card text-left transition-[border-color,box-shadow] duration-150 ease-out ${
+    on ? "border-ink shadow-[inset_0_0_0_1px_var(--color-ink)]" : "border-rule-strong hover:border-ink-2"
+  }`;
+
+function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
-    <div>
-      <div className="mb-4 flex items-baseline gap-3.5">
-        <span className="font-serif text-[26px] text-gold">{n}</span>
-        <h2 className="font-serif text-2xl font-medium">{title}</h2>
-      </div>
-      {children}
-    </div>
+    <section className="border-t border-rule pt-6">
+      <h2 className="flex items-baseline gap-3 text-[24px] leading-tight">
+        <span className="font-sans text-sm text-muted tabular-nums">{n}</span>
+        {title}
+      </h2>
+      <div className="mt-4">{children}</div>
+    </section>
   );
 }
 
@@ -44,25 +44,29 @@ function Slider({
   label, value, display, min, max, step, lo, hi, onChange,
 }: { label: string; value: number; display: string; min: number; max: number; step: number; lo: string; hi: string; onChange: (n: number) => void }) {
   return (
-    <label className="flex flex-col gap-2.5">
-      <div className="flex justify-between text-[13px]">
-        <span className="font-semibold uppercase tracking-[.1em] text-muted">{label}</span>
-        <span className="font-serif text-xl">{display}</span>
-      </div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} />
-      <div className="flex justify-between text-[11px] text-faint"><span>{lo}</span><span>{hi}</span></div>
+    <label className="flex flex-col gap-3">
+      <span className="flex items-baseline justify-between">
+        <span className="text-sm font-medium">{label}</span>
+        <span className="text-[15px] text-rust tabular-nums">{display}</span>
+      </span>
+      <input type="range" aria-label={label} aria-valuetext={display} min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} />
+      <span className="flex justify-between text-xs text-muted"><span>{lo}</span><span>{hi}</span></span>
     </label>
   );
 }
 
-function Extra({ title, meta, on, onClick }: { title: string; meta: string; on: boolean; onClick: () => void }) {
+function Toggle({ title, meta, on, onClick }: { title: string; meta: string; on: boolean; onClick: () => void }) {
   return (
-    <button type="button" aria-pressed={on} onClick={onClick} className="flex items-center justify-between gap-4 bg-white px-5 py-[18px] text-left">
+    <button type="button" aria-pressed={on} onClick={onClick} className={`flex w-full items-center justify-between gap-4 px-4 py-3 ${option(on)}`}>
       <span>
-        <span className="block text-[15px] font-semibold">{title}</span>
-        <span className="mt-0.5 block text-[13px] text-muted">{meta}</span>
+        <span className="block text-[15px] font-medium">{title}</span>
+        <span className="block text-sm text-ink-2">{meta}</span>
       </span>
-      <span className={`text-xs font-semibold uppercase tracking-[.1em] ${on ? "text-green" : "text-gold"}`}>{on ? "Added" : "Add"}</span>
+      <span aria-hidden="true" className={`flex h-5 w-5 flex-none items-center justify-center rounded-[5px] border transition-colors duration-150 ${on ? "border-rust bg-rust text-card" : "border-rule-strong"}`}>
+        {on && (
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.75"><path d="M2.5 6.5l2.5 2.5 4.5-6" /></svg>
+        )}
+      </span>
     </button>
   );
 }
@@ -71,150 +75,133 @@ export function TableBuilder() {
   const [s, setS] = useState<BuilderState>(initialState);
   const set = (patch: Partial<BuilderState>) => setS((prev) => ({ ...prev, ...patch }));
   const d = derive(s);
-  const label = "micro text-muted";
-  const planRef = useRef<HTMLDivElement>(null);
-  const [planScale, setPlanScale] = useState(1);
+
+  const resultRef = useRef<HTMLDivElement>(null);
+  const [resultVisible, setResultVisible] = useState(true);
   useEffect(() => {
-    const ro = new ResizeObserver(([e]) => setPlanScale(Math.min(1, e.contentRect.width / PLAN_W)));
-    ro.observe(planRef.current!);
-    return () => ro.disconnect();
+    const io = new IntersectionObserver(([e]) => setResultVisible(e.isIntersecting));
+    io.observe(resultRef.current!);
+    return () => io.disconnect();
   }, []);
 
   return (
-    <div className="px-page mx-auto grid max-w-[1280px] grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] items-start gap-[clamp(28px,4vw,56px)] pb-[clamp(56px,7vw,96px)]">
+    <div className="px-page mx-auto grid max-w-[1240px] items-start gap-12 pb-section lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <div className="flex flex-col gap-10">
-        <Step n="01" title="Base style">
+        <Step n={1} title="Style">
           <div className="grid gap-3 sm:grid-cols-3">
             {styles.map((o) => (
-              <button key={o.id} type="button" aria-pressed={s.style === o.id} onClick={() => set({ style: o.id, ...(o.id === "round" ? { bench: false } : {}) })} className={`flex p-0 sm:flex-col ${sel(s.style === o.id)}`}>
-                <Photo src={o.photo} alt={o.title} position={o.position} sizes="(max-width: 640px) 120px, (max-width: 900px) 33vw, 200px" className="w-28 flex-none sm:aspect-[4/3] sm:w-full" />
-                <div className="px-3.5 py-3">
-                  <div className="font-serif text-[17px]">{o.title}</div>
-                  <div className="mt-0.5 text-xs text-muted">{o.meta}</div>
-                </div>
-              </button>
-            ))}
-          </div>
-        </Step>
-
-        <Step n="02" title="Size">
-          <div className="flex flex-col gap-[22px] border border-line bg-white px-6 py-[22px]">
-            {d.isRound ? (
-              <Slider label="Diameter" value={s.diameter} display={`${s.diameter} in`} min={42} max={72} step={6} lo="42 in" hi="72 in" onChange={(n) => set({ diameter: n })} />
-            ) : (
-              <>
-                <Slider label="Length" value={s.length} display={d.lengthLabel} min={5} max={10} step={0.5} lo="5 ft" hi="10 ft" onChange={(n) => set({ length: n })} />
-                <Slider label="Width" value={s.width} display={`${s.width} in`} min={34} max={46} step={2} lo="34 in · narrow" hi="46 in · wide" onChange={(n) => set({ width: n })} />
-              </>
-            )}
-          </div>
-          <div className="mt-2.5 text-[13px] leading-normal text-muted">
-            Allow about 36 in between the table edge and a wall so chairs can pull out. Papa will check your room dimensions before cutting.
-          </div>
-        </Step>
-
-        <Step n="03" title="Base color">
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
-            {bases.map((o) => (
-              <button key={o.id} type="button" aria-pressed={s.base === o.id} onClick={() => set({ base: o.id })} className={`flex items-center gap-3 p-3.5 ${sel(s.base === o.id)}`}>
-                <span className={`h-7 w-7 flex-none rounded-full ${o.dot}`} />
-                <span>
-                  <span className="block text-sm font-semibold">{o.title}</span>
-                  <span className="block text-xs text-muted">{o.meta}</span>
+              <button
+                key={o.id}
+                type="button"
+                aria-pressed={s.style === o.id}
+                onClick={() => set({ style: o.id, ...(o.id === "round" ? { bench: false } : {}) })}
+                className={`flex overflow-hidden sm:flex-col ${option(s.style === o.id)}`}
+              >
+                <Photo src={o.photo} alt="" position={o.position} sizes="(max-width: 640px) 112px, 200px" className="w-28 flex-none sm:aspect-[4/3] sm:w-full" />
+                <span className="px-3 py-3">
+                  <span className="block font-serif text-[18px] leading-snug">{o.title}</span>
+                  <span className="block text-[13px] text-ink-2">{o.meta}</span>
                 </span>
               </button>
             ))}
           </div>
         </Step>
 
-        <Step n="04" title="Top finish">
-          <div className="grid grid-cols-2 gap-3">
-            {oils.map((o) => (
-              <button key={o.id} type="button" aria-pressed={s.oil === o.id} onClick={() => set({ oil: o.id })} className={`flex flex-col p-0 ${sel(s.oil === o.id)}`}>
-                <Photo src={o.photo} alt={o.title} position={o.position} sizes="(max-width: 900px) 50vw, 300px" className="h-16 w-full" />
-                <div className="px-3.5 py-3">
-                  <div className="text-sm font-semibold">{o.title}</div>
-                  <div className="mt-0.5 text-xs text-muted">{o.meta}</div>
-                </div>
+        <Step n={2} title="Size">
+          <div className="flex flex-col gap-6 rounded-xl border border-rule-strong bg-card p-5">
+            {d.isRound ? (
+              <Slider label="Diameter" value={s.diameter} display={`${s.diameter} in`} min={42} max={72} step={6} lo="42 in" hi="72 in" onChange={(n) => set({ diameter: n })} />
+            ) : (
+              <>
+                <Slider label="Length" value={s.length} display={d.lengthLabel} min={5} max={10} step={0.5} lo="5 ft" hi="10 ft" onChange={(n) => set({ length: n })} />
+                <Slider label="Width" value={s.width} display={`${s.width} in`} min={34} max={46} step={2} lo="34 in, narrow" hi="46 in, wide" onChange={(n) => set({ width: n })} />
+              </>
+            )}
+          </div>
+          <p className="mt-3 text-sm text-ink-2">
+            Allow about 36 in between the table edge and a wall so chairs can pull out. Papa checks your room dimensions before cutting.
+          </p>
+        </Step>
+
+        <Step n={3} title="Base">
+          <div className="grid gap-3 sm:grid-cols-3">
+            {bases.map((o) => (
+              <button key={o.id} type="button" aria-pressed={s.base === o.id} onClick={() => set({ base: o.id })} className={`flex items-center gap-3 p-3 ${option(s.base === o.id)}`}>
+                <span className="h-7 w-7 flex-none rounded-full border border-rule-strong" style={{ background: baseColorHex[o.id] }} />
+                <span>
+                  <span className="block text-[15px] font-medium">{o.title}</span>
+                  <span className="block text-[13px] text-ink-2">{o.meta}</span>
+                </span>
               </button>
             ))}
           </div>
         </Step>
 
-        <Step n="05" title="Extras">
-          <div className="flex flex-col gap-0.5 border border-line bg-line">
+        <Step n={4} title="Top finish">
+          <div className="grid grid-cols-2 gap-3">
+            {oils.map((o) => (
+              <button key={o.id} type="button" aria-pressed={s.oil === o.id} onClick={() => set({ oil: o.id })} className={`flex flex-col overflow-hidden ${option(s.oil === o.id)}`}>
+                <Photo src={o.photo} alt="" position={o.position} sizes="(max-width: 1024px) 50vw, 280px" className="h-20 w-full" />
+                <span className="px-3 py-3">
+                  <span className="block text-[15px] font-medium">{o.title}</span>
+                  <span className="block text-[13px] text-ink-2">{o.meta}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </Step>
+
+        <Step n={5} title="Extras">
+          <div className="flex flex-col gap-3">
             {!d.isRound && (
-              <Extra title="Matching bench" meta="Same wood and base color, one long side" on={s.bench} onClick={() => set({ bench: !s.bench })} />
+              <Toggle title="Matching bench" meta="Same wood and base, along one long side" on={s.bench} onClick={() => set({ bench: !s.bench })} />
             )}
-            <Extra title="Delivery and setup" meta="Otherwise local pickup in Poughquag, included" on={s.delivery} onClick={() => set({ delivery: !s.delivery })} />
+            <Toggle title="Delivery and setup" meta="Otherwise local pickup in Poughquag, included" on={s.delivery} onClick={() => set({ delivery: !s.delivery })} />
           </div>
         </Step>
       </div>
 
-      <div className="flex flex-col gap-0.5 border border-line bg-line wide:sticky wide:top-6">
-        <div className="bg-white px-6 pt-6 pb-4">
-          <div className="flex items-baseline justify-between gap-3">
-            <span className="text-xs font-semibold uppercase tracking-[.16em] text-muted">Plan view</span>
-            <span className="text-xs text-faint">chairs shown 20 in wide</span>
-          </div>
-          <div
-            ref={planRef}
-            className="relative mt-2"
-            style={{
-              height: PLAN_H * planScale,
-              background:
-                "repeating-linear-gradient(0deg,transparent 0 29px,#efe9dd 29px 30px),repeating-linear-gradient(90deg,transparent 0 29px,#efe9dd 29px 30px)",
-            }}
-          >
-            <div className="absolute inset-0" style={{ transform: `scale(${planScale})` }}>
-              <div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 transition-all duration-150 ease-out"
-                style={{
-                  width: d.tableW,
-                  height: d.tableH,
-                  borderRadius: d.isRound ? "50%" : 4,
-                  background: d.topColor,
-                  boxShadow: "inset 0 0 0 3px rgba(0,0,0,.08)",
-                }}
-              />
-              {d.chairs.map((c, i) => (
-                <div
-                  key={i}
-                  className="absolute top-1/2 left-1/2 h-[22px] w-[22px] rounded-full bg-green"
-                  style={{ transform: `translate(calc(-50% + ${c.x}px), calc(-50% + ${c.y}px))` }}
-                />
-              ))}
-              {d.showBench && (
-                <div
-                  className="absolute top-1/2 left-1/2 h-4 rounded-[4px] border border-black/20"
-                  style={{ width: d.benchW, background: d.baseColorHex, transform: `translate(-50%, calc(-50% + ${d.benchY}px))` }}
-                />
-              )}
-              <div className="absolute bottom-2 left-1/2 -translate-x-1/2 text-xs whitespace-nowrap text-muted">{d.dims}</div>
-            </div>
+      <div ref={resultRef} id="plan" className="scroll-mt-6 overflow-hidden rounded-2xl border border-rule-strong bg-card lg:sticky lg:top-6">
+        <div className="grid-paper px-4 pt-4 pb-2">
+          <PlanDrawing state={s} />
+          <div className="flex justify-between gap-3 pt-2 text-[13px] text-muted">
+            <span>Plan view, drawn to scale</span>
+            <span>Chairs 20 in wide</span>
           </div>
         </div>
-
-        <div className="grid grid-cols-2 gap-4 bg-white px-6 py-5">
-          <div><div className={label}>Seats everyday</div><div className="font-serif text-[34px] leading-[1.1]">{d.seatsEveryday}</div></div>
-          <div><div className={label}>Seats at a holiday</div><div className="font-serif text-[34px] leading-[1.1]">{d.seatsHoliday}</div></div>
+        <div aria-live="polite" className="grid grid-cols-2 border-t border-rule">
+          <div className="px-5 py-4">
+            <div className="text-sm text-ink-2">Seats everyday</div>
+            <div className="font-serif text-[44px] leading-none tabular-nums">{d.seatsEveryday}</div>
+          </div>
+          <div className="border-l border-rule px-5 py-4">
+            <div className="text-sm text-ink-2">At a holiday</div>
+            <div className="font-serif text-[44px] leading-none tabular-nums">{d.seatsHoliday}</div>
+          </div>
         </div>
-
-        <div className="flex flex-col gap-2.5 bg-white px-6 py-5">
-          <div className={label}>Your table</div>
-          <div className="font-serif text-[22px] leading-[1.3]">{d.summaryTitle}</div>
-          <div className="text-sm leading-[1.6] text-muted">{d.summaryDetail}</div>
+        <div className="border-t border-rule px-5 py-4">
+          <div className="font-serif text-[22px] leading-snug">{d.summaryTitle}</div>
+          <p className="mt-1 text-sm text-ink-2">{d.summaryDetail}</p>
         </div>
-
-
-        <div className="flex flex-wrap gap-3 bg-white px-6 py-5">
-          <a href={d.smsHref} className="min-w-[160px] flex-1 bg-gold px-5 py-[15px] text-center text-[13px] font-semibold uppercase tracking-[.1em] text-ink">
-            Text this plan to Papa
-          </a>
-          <a href={d.mailHref} className="min-w-[160px] flex-1 border border-ink px-5 py-[15px] text-center text-[13px] font-semibold uppercase tracking-[.1em]">
-            Email it
-          </a>
+        <div className="flex flex-wrap gap-3 border-t border-rule px-5 py-4">
+          <a href={d.smsHref} className={buttonClass("primary", "md", "min-w-[180px] flex-1")}>Text this plan to Papa</a>
+          <a href={d.mailHref} className={buttonClass("secondary", "md", "min-w-[120px] flex-1")}>Email it</a>
         </div>
+      </div>
+
+      <div
+        inert={resultVisible}
+        className={`on-dark fixed inset-x-0 bottom-0 z-10 flex items-center justify-between gap-4 bg-night px-page pt-3 pb-[max(12px,env(safe-area-inset-bottom))] text-card transition-transform duration-300 ease-out lg:hidden ${
+          resultVisible ? "translate-y-full" : "translate-y-0"
+        }`}
+      >
+        <div className="min-w-0">
+          <div className="text-[15px] font-medium tabular-nums">
+            Seats {d.seatsEveryday} <span className="font-normal text-night-text">· {d.seatsHoliday} at a holiday</span>
+          </div>
+          <div className="truncate text-[13px] text-rust-light tabular-nums">{d.dims}</div>
+        </div>
+        <a href="#plan" className={buttonClass("onDark", "sm", "flex-none")}>See plan</a>
       </div>
     </div>
   );

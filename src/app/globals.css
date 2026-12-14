@@ -1,106 +1,86 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #f4efe6;
-  --color-cream-2: #ebe3d4;
-  --color-cream-3: #efe9dd;
-  --color-line: #d9d1c1;
-  --color-line-2: #c9c0ad;
-  --color-green: #1f3a2b;
-  --color-green-deep: #162a1f;
-  --color-gold: #c49a4a;
-  --color-gold-muted: #8a7a4e;
-  --color-ink: #1c1a17;
-  --color-muted: #5c574d;
-  --color-faint: #a9a294;
-  --color-hero-text: #e8e2d5;
+  --color-paper: #f6f2ea;
+  --color-card: #fcfaf6;
+  --color-raised: #ede6da;
+  --color-rule: #1f1b161f;
+  --color-rule-strong: #1f1b1638;
+  --color-ink: #1f1b16;
+  --color-ink-2: #5b5247;
+  --color-muted: #746a5e;
+  --color-rust: #a33f1f;
+  --color-rust-deep: #8a3418;
+  --color-rust-light: #e2865f;
+  --color-night: #1d1a16;
+  --color-night-rule: #fcfaf61f;
+  --color-night-text: #b3aa9c;
+  --color-error: #9a2a1c;
 
-  --font-serif: var(--font-playfair), Georgia, serif;
-  --font-sans: var(--font-work-sans), system-ui, sans-serif;
-  --font-script: var(--font-caveat), cursive;
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
 
-  --breakpoint-nav: 45rem;
-  --breakpoint-wide: 56.25rem;
+  --breakpoint-nav: 60rem;
 
-  --spacing-page: clamp(20px, 5vw, 56px);
-  --spacing-section: clamp(56px, 7vw, 88px);
+  --spacing-page: clamp(20px, 5vw, 48px);
+  --spacing-section: clamp(64px, 9vw, 112px);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
+  :root { --ring: var(--color-rust); }
   body {
     margin: 0;
-    background: var(--color-cream);
+    background: var(--color-paper);
     color: var(--color-ink);
     font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
   a { color: inherit; text-decoration: none; }
-  a:hover { color: var(--color-gold); }
-  h1, h2, h3, p { margin: 0; }
-  h1, h2, h3 { text-wrap: balance; }
+  h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+  ol, ul { padding: 0; list-style: none; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; text-wrap: balance; }
   p { text-wrap: pretty; }
   button { font: inherit; color: inherit; cursor: pointer; }
   summary { list-style: none; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
-  input[type="range"] { width: 100%; accent-color: var(--color-green); margin: 0; }
-  input, select, textarea {
-    font-family: var(--font-sans);
-    font-size: 15px;
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  input[type="range"] { width: 100%; accent-color: var(--color-rust); margin: 0; }
+  input:not([type="range"]):not([type="checkbox"]), select, textarea {
+    font: inherit;
+    font-size: 16px;
     color: var(--color-ink);
-    background: #fff;
-    border: 1px solid var(--color-line-2);
-    padding: 13px 14px;
+    background: var(--color-card);
+    border: 1px solid var(--color-rule-strong);
+    border-radius: 8px;
+    padding: 10px 12px;
     width: 100%;
-    border-radius: 0;
-    outline: none;
+    transition: border-color 150ms var(--ease-out);
   }
-  input:focus, select:focus, textarea:focus { border-color: var(--color-green); }
+  input:focus, select:focus, textarea:focus { border-color: var(--color-ink); }
+  [aria-invalid="true"] { border-color: var(--color-error) !important; }
+  ::placeholder { color: var(--color-muted); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
 }
 
+@utility on-dark {
+  --ring: var(--color-rust-light);
+}
 @utility eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--color-green);
-}
-@utility eyebrow-gold {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: var(--color-gold);
-}
-@utility kicker {
-  font-family: var(--font-script);
-  color: var(--color-gold);
-  font-size: 32px;
-}
-@utility micro {
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-@utility h1-sub {
-  font-family: var(--font-serif);
+  font-size: 14px;
   font-weight: 500;
-  font-size: clamp(40px, 5.5vw, 68px);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
+  color: var(--color-rust);
 }
-@utility h2 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(32px, 4vw, 44px);
-  line-height: 1.1;
-}
-@utility h2-sm {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: clamp(30px, 3.5vw, 40px);
-  line-height: 1.12;
-}
-@utility lead {
-  font-size: 18px;
-  line-height: 1.55;
-  color: var(--color-muted);
+@utility grid-paper {
+  background-color: var(--color-card);
+  background-image:
+    linear-gradient(var(--color-rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: -1px -1px;
 }

@@ -4,20 +4,20 @@ import { Nav } from "@/components/Nav";
 import { PageHeader } from "@/components/PageHeader";
 import { TableBuilder } from "@/components/TableBuilder";
 
-export const metadata: Metadata = { title: "Table builder" };
+export const metadata: Metadata = { title: "Plan a table" };
 
 export default function BuildPage() {
   return (
     <>
       <Nav />
-      <main>
-        <PageHeader kicker="Table builder" title="Plan the table that fits your room">
-          Pick a base, set the size, and watch the seat count update. Send the plan to Papa when it looks
-          right; he&apos;ll firm everything up with you.
+      <main id="main">
+        <PageHeader eyebrow="Plan a table" title="Plan the table that fits your room">
+          Pick a style, set the size, and watch the drawing and seat count change. Send the plan to Papa when it looks right, and
+          he&apos;ll firm everything up with you.
         </PageHeader>
         <TableBuilder />
       </main>
-      <Footer tagline />
+      <Footer />
     </>
   );
 }

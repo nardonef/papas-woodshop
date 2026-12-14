@@ -1,9 +1,9 @@
-export function PageHeader({ kicker, title, children }: { kicker: string; title: string; children: React.ReactNode }) {
+export function PageHeader({ eyebrow, title, children }: { eyebrow: string; title: string; children: React.ReactNode }) {
   return (
-    <div className="px-page mx-auto max-w-[1200px] pt-[clamp(48px,7vw,88px)] pb-10">
-      <div className="kicker">{kicker}</div>
-      <h1 className="h1-sub mt-1.5 mb-5">{title}</h1>
-      <p className="lead max-w-[640px]">{children}</p>
+    <div className="px-page mx-auto max-w-[1240px] pt-16 pb-12 sm:pt-24 sm:pb-16">
+      <p className="eyebrow">{eyebrow}</p>
+      <h1 className="mt-3 max-w-[20ch] text-[clamp(40px,5.5vw,64px)] leading-[1.05] tracking-[-0.02em]">{title}</h1>
+      <p className="mt-5 max-w-[60ch] text-lg text-ink-2">{children}</p>
     </div>
   );
 }
