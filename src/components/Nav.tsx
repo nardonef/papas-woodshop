@@ -8,15 +8,17 @@ import { navLinks, site } from "@/lib/site";
 export function Nav({ onHero = false }: { onHero?: boolean }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
+  const accentText = onHero ? "text-gold" : "text-gold-ink";
+  const accentBorder = onHero ? "border-gold" : "border-gold-ink";
   const linkCls = (href: string) =>
-    `border-b-2 pb-[3px] ${path === href ? "border-gold" : "border-transparent"}`;
+    `border-b-2 pb-[3px] ${path === href ? accentBorder : "border-transparent"}`;
 
   return (
-    <header className={`relative ${onHero ? "text-cream [--link-hover:var(--color-gold)]" : "border-b border-line"}`}>
+    <header className={`relative ${onHero ? "on-dark text-cream" : "border-b border-line"}`}>
       <div className="px-page flex items-center justify-between gap-2 py-[22px] sm:gap-4">
         <Link href="/" className="flex flex-col leading-none">
           <span className="font-serif text-[16px] font-semibold tracking-[.06em] whitespace-nowrap min-[400px]:text-[19px] sm:text-[22px]">PAPA&apos;S WOODSHOP</span>
-          <span className={`mt-1.5 text-[10px] tracking-[.12em] whitespace-nowrap min-[400px]:tracking-[.22em] ${onHero ? "text-gold" : "text-muted"}`}>
+          <span className={`mt-1.5 text-[10px] tracking-[.12em] whitespace-nowrap min-[400px]:tracking-[.22em] ${accentText}`}>
             HANDCRAFTED FURNITURE
           </span>
         </Link>
@@ -67,12 +69,12 @@ export function Nav({ onHero = false }: { onHero?: boolean }) {
           }`}
         >
           {navLinks.map(([href, label]) => (
-            <Link key={href} href={href} className={`border-b border-line/40 py-4 ${path === href ? (onHero ? "text-gold" : "text-green underline underline-offset-4") : ""}`}>
+            <Link key={href} href={href} className={`border-b border-line/40 py-4 ${path === href ? accentText : ""}`}>
               {label}
             </Link>
           ))}
           <Link href="/contact" className="border-b border-line/40 py-4">Commission a table</Link>
-          <a href={site.phoneHref} className={`py-4 ${onHero ? "text-gold" : "text-green"}`}>Call or text {site.phoneDisplay}</a>
+          <a href={site.phoneHref} className={`py-4 ${accentText}`}>Call or text {site.phoneDisplay}</a>
         </nav>
       )}
     </header>

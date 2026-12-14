@@ -83,7 +83,7 @@ export default function PricingPage() {
                 <details key={q} className="group border-b border-line-2">
                   <summary className="flex justify-between gap-5 py-5 font-serif text-xl">
                     <span>{q}</span>
-                    <span aria-hidden="true" className="text-2xl leading-none text-gold-muted transition-transform duration-150 group-open:rotate-45">+</span>
+                    <span aria-hidden="true" className="text-2xl leading-none text-gold-ink transition-transform duration-150 group-open:rotate-45">+</span>
                   </summary>
                   <p className="mb-5 text-[15px] leading-[1.6] text-muted">{a}</p>
                 </details>
@@ -95,9 +95,9 @@ export default function PricingPage() {
         {site.showTestimonials && (
           <section className="px-page py-section mx-auto max-w-[1200px]">
             <div className="mb-10 text-center">
-              <div className="font-script text-[30px] text-gold-muted">From the families</div>
+              <div className="font-script text-[30px] text-gold-ink">From the families</div>
               <h2 className="h2-sm mt-1">What owners say</h2>
-              <div className="mt-2.5 font-mono text-xs text-faint">sample quotes, replace with real Marketplace reviews</div>
+              <div className="mt-2.5 font-mono text-xs text-muted">sample quotes, replace with real Marketplace reviews</div>
             </div>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(280px,1fr))] gap-6">
               {quotes.map(([quote, who]) => (

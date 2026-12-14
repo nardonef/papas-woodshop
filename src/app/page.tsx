@@ -21,13 +21,15 @@ const steps = [
 export default function Home() {
   return (
     <>
+      <div className="absolute inset-x-0 top-0 z-10">
+        <Nav onHero />
+      </div>
+      <main>
       <section className="relative flex min-h-[min(92vh,860px)] flex-col text-cream [--focus-ring:var(--color-cream)]">
         <Photo src="round-windsor.jpg" alt="Round reclaimed-wood table with black Windsor chairs" position="center 60%" priority className="absolute inset-0" />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(22,42,31,.6)_0%,rgba(22,42,31,.2)_35%,rgba(22,42,31,.88)_100%)]" />
-        <div className="relative">
-          <Nav onHero />
-        </div>
-        <div className="px-page relative grid flex-1 grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] content-end items-end gap-x-[clamp(32px,5vw,72px)] gap-y-8 pt-[clamp(48px,8vw,120px)] pb-[clamp(40px,6vw,72px)]">
+        {/* 88px clears the absolutely positioned nav above */}
+        <div className="px-page relative grid flex-1 grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] content-end items-end gap-x-[clamp(32px,5vw,72px)] gap-y-8 pt-[calc(88px+clamp(48px,8vw,120px))] pb-[clamp(40px,6vw,72px)]">
           <div>
             <div className="mb-2 font-script text-[clamp(26px,3vw,34px)] text-gold">Reclaimed barn wood, hand-built one at a time</div>
             <h1 className="font-serif text-[clamp(42px,7vw,92px)] leading-[.98] font-medium tracking-[-.01em]">
@@ -125,7 +127,7 @@ export default function Home() {
       {site.showTestimonials && (
         <section className="px-page bg-cream-2 py-[clamp(64px,8vw,96px)]">
           <div className="mx-auto max-w-[820px] text-center">
-            <div className="mb-7 font-serif text-[72px] leading-[.5] text-gold">“</div>
+            <div className="mb-7 font-serif text-[72px] leading-[.5] text-gold-ink">“</div>
             <p className="mb-6 font-serif text-[clamp(22px,2.6vw,30px)] leading-[1.4] italic [text-wrap:balance]">
               Every holiday since, twelve of us have fit around it. You can feel the weight of it when you lean in.
             </p>
@@ -152,6 +154,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </main>
 
       <Footer full />
     </>

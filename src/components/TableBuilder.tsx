@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Photo } from "@/components/Photo";
-import { derive, initialState, type BaseColor, type BuilderState, type Oil, type Style } from "@/lib/builder";
+import { baseColorHex, derive, initialState, type BaseColor, type BuilderState, type Oil, type Style } from "@/lib/builder";
 
 const ON = "border-green";
 const OFF = "border-line";
-const sel = (on: boolean) => `border-2 bg-white text-left ${on ? ON : OFF}`;
+const sel = (on: boolean) => `border-2 bg-paper text-left ${on ? ON : OFF}`;
 // Widest plan-view content: 10 ft table plus end chairs.
 const PLAN_W = 362;
 const PLAN_H = 340;
@@ -17,10 +17,10 @@ const styles: { id: Style; title: string; meta: string; photo: string; position?
   { id: "farmhouse", title: "Farmhouse", meta: "Rectangular · tapered four legs", photo: "black-leg-portrait.jpg", position: "center 42%" },
 ];
 
-const bases: { id: BaseColor; title: string; meta: string; dot: string }[] = [
-  { id: "natural", title: "Natural", meta: "Same wood as the top", dot: "bg-[#d2a86a]" },
-  { id: "black", title: "Black", meta: "Painted, satin", dot: "bg-ink" },
-  { id: "white", title: "White", meta: "Painted, satin", dot: "bg-cream border border-line" },
+const bases: { id: BaseColor; title: string; meta: string }[] = [
+  { id: "natural", title: "Natural", meta: "Same wood as the top" },
+  { id: "black", title: "Black", meta: "Painted, satin" },
+  { id: "white", title: "White", meta: "Painted, satin" },
 ];
 
 const oils: { id: Oil; title: string; meta: string; photo: string; position?: string }[] = [
@@ -32,7 +32,7 @@ function Step({ n, title, children }: { n: string; title: string; children: Reac
   return (
     <div>
       <div className="mb-4 flex items-baseline gap-3.5">
-        <span className="font-serif text-[26px] text-gold-muted">{n}</span>
+        <span className="font-serif text-[26px] text-gold-ink">{n}</span>
         <h2 className="font-serif text-2xl font-medium">{title}</h2>
       </div>
       {children}
@@ -49,7 +49,7 @@ function Slider({
         <span className="font-semibold uppercase tracking-[.1em] text-muted">{label}</span>
         <span className="font-serif text-xl">{display}</span>
       </div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} />
+      <input type="range" aria-label={label} aria-valuetext={display} min={min} max={max} step={step} value={value} onChange={(e) => onChange(parseFloat(e.target.value))} />
       <div className="flex justify-between text-xs text-muted"><span>{lo}</span><span>{hi}</span></div>
     </label>
   );
@@ -57,12 +57,12 @@ function Slider({
 
 function Extra({ title, meta, on, onClick }: { title: string; meta: string; on: boolean; onClick: () => void }) {
   return (
-    <button type="button" aria-pressed={on} onClick={onClick} className="flex items-center justify-between gap-4 bg-white px-5 py-[18px] text-left">
+    <button type="button" aria-pressed={on} onClick={onClick} className="flex items-center justify-between gap-4 bg-paper px-5 py-[18px] text-left">
       <span>
         <span className="block text-[15px] font-semibold">{title}</span>
         <span className="mt-0.5 block text-[13px] text-muted">{meta}</span>
       </span>
-      <span className={`text-xs font-semibold uppercase tracking-[.1em] ${on ? "text-green" : "text-muted"}`}>{on ? "Added ✓" : "Add"}</span>
+      <span className={`text-xs font-semibold uppercase tracking-[.1em] ${on ? "text-green" : "text-gold-ink"}`}>{on ? "Added" : "Add"}</span>
     </button>
   );
 }
@@ -105,7 +105,7 @@ export function TableBuilder() {
         </Step>
 
         <Step n="02" title="Size">
-          <div className="flex flex-col gap-[22px] border border-line bg-white px-6 py-[22px]">
+          <div className="flex flex-col gap-[22px] border border-line bg-paper px-6 py-[22px]">
             {d.isRound ? (
               <Slider label="Diameter" value={s.diameter} display={`${s.diameter} in`} min={42} max={72} step={6} lo="42 in" hi="72 in" onChange={(n) => set({ diameter: n })} />
             ) : (
@@ -124,7 +124,7 @@ export function TableBuilder() {
           <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3">
             {bases.map((o) => (
               <button key={o.id} type="button" aria-pressed={s.base === o.id} onClick={() => set({ base: o.id })} className={`flex items-center gap-3 p-3.5 ${sel(s.base === o.id)}`}>
-                <span className={`h-7 w-7 flex-none rounded-full ${o.dot}`} />
+                <span className="h-7 w-7 flex-none rounded-full border border-line" style={{ background: baseColorHex[o.id] }} />
                 <span>
                   <span className="block text-sm font-semibold">{o.title}</span>
                   <span className="block text-xs text-muted">{o.meta}</span>
@@ -159,7 +159,7 @@ export function TableBuilder() {
       </div>
 
       <div ref={resultRef} id="plan" className="flex scroll-mt-4 flex-col gap-0.5 border border-line bg-line wide:sticky wide:top-6">
-        <div className="bg-white px-6 pt-6 pb-4">
+        <div className="bg-paper px-6 pt-6 pb-4">
           <div className="flex items-baseline justify-between gap-3">
             <span className="text-xs font-semibold uppercase tracking-[.16em] text-muted">Plan view</span>
             <span className="text-xs text-muted">chairs shown 20 in wide</span>
@@ -170,7 +170,7 @@ export function TableBuilder() {
             style={{
               height: PLAN_H * planScale,
               background:
-                "repeating-linear-gradient(0deg,transparent 0 29px,#efe9dd 29px 30px),repeating-linear-gradient(90deg,transparent 0 29px,#efe9dd 29px 30px)",
+                "repeating-linear-gradient(0deg,transparent 0 29px,var(--color-cream-3) 29px 30px),repeating-linear-gradient(90deg,transparent 0 29px,var(--color-cream-3) 29px 30px)",
             }}
           >
             <div className="absolute inset-0" style={{ transform: `scale(${planScale})` }}>
@@ -202,19 +202,19 @@ export function TableBuilder() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 bg-white px-6 py-5">
+        <div aria-live="polite" className="grid grid-cols-2 gap-4 bg-paper px-6 py-5">
           <div><div className={label}>Seats everyday</div><div className="font-serif text-[34px] leading-[1.1]">{d.seatsEveryday}</div></div>
           <div><div className={label}>Seats at a holiday</div><div className="font-serif text-[34px] leading-[1.1]">{d.seatsHoliday}</div></div>
         </div>
 
-        <div className="flex flex-col gap-2.5 bg-white px-6 py-5">
+        <div className="flex flex-col gap-2.5 bg-paper px-6 py-5">
           <div className={label}>Your table</div>
           <div className="font-serif text-[22px] leading-[1.3]">{d.summaryTitle}</div>
           <div className="text-sm leading-[1.6] text-muted">{d.summaryDetail}</div>
         </div>
 
 
-        <div className="flex flex-wrap gap-3 bg-white px-6 py-5">
+        <div className="flex flex-wrap gap-3 bg-paper px-6 py-5">
           <a href={d.smsHref} className="min-w-[160px] flex-1 bg-gold px-5 py-[15px] text-center text-[13px] font-semibold uppercase tracking-[.1em] text-ink">
             Text this plan to Papa
           </a>

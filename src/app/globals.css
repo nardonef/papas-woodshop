@@ -9,11 +9,15 @@
   --color-green: #1f3a2b;
   --color-green-deep: #162a1f;
   --color-gold: #c49a4a;
-  --color-gold-muted: #8a7a4e;
+  /* gold fails contrast on light surfaces; use gold-ink there */
+  --color-gold-ink: #7f5d1e;
   --color-ink: #1c1a17;
   --color-muted: #5c574d;
   --color-faint: #a9a294;
   --color-hero-text: #e8e2d5;
+  --color-paper: #fcfaf6;
+  --color-field: #8c8577;
+  --color-error: #8a3b2e;
 
   --font-serif: var(--font-playfair), Georgia, serif;
   --font-sans: var(--font-work-sans), system-ui, sans-serif;
@@ -34,8 +38,7 @@
     font-family: var(--font-sans);
   }
   a { color: inherit; text-decoration: none; }
-  /* Gold fails contrast on cream; dark surfaces set --link-hover back to gold. */
-  a:hover { color: var(--link-hover, var(--color-green)); }
+  a:hover { color: var(--link-hover, var(--color-gold-ink)); }
   h1, h2, h3, p { margin: 0; }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -47,15 +50,19 @@
     font-family: var(--font-sans);
     font-size: 15px;
     color: var(--color-ink);
-    background: #fff;
-    border: 1px solid var(--color-line-2);
+    background: var(--color-paper);
+    border: 1px solid var(--color-field);
     padding: 13px 14px;
     width: 100%;
     border-radius: 0;
-    outline: none;
   }
   input:focus, select:focus, textarea:focus { border-color: var(--color-green); }
+  [aria-invalid="true"] { border-color: var(--color-error); }
+  /* currentColor keeps the ring visible on both cream and green sections */
   :focus-visible { outline: 2px solid var(--focus-ring, currentColor); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
 }
 
 @utility eyebrow {
@@ -72,9 +79,12 @@
   font-weight: 600;
   color: var(--color-gold);
 }
+@utility on-dark {
+  --link-hover: var(--color-gold);
+}
 @utility kicker {
   font-family: var(--font-script);
-  color: var(--color-gold-muted);
+  color: var(--color-gold-ink);
   font-size: 32px;
 }
 @utility micro {

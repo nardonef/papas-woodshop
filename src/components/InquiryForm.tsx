@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 
 const ACCESS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
@@ -13,7 +13,12 @@ type Status = "idle" | "sending" | "sent" | "error";
 export function InquiryForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [firstName, setFirstName] = useState("");
-  const [invalid, setInvalid] = useState<string | null>(null);
+  const [missing, setMissing] = useState<string[]>([]);
+  const thanksRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status === "sent") thanksRef.current?.focus();
+  }, [status]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -21,16 +26,18 @@ export function InquiryForm() {
     const data = new FormData(form);
     const name = String(data.get("name") ?? "").trim();
     const contact = String(data.get("contact") ?? "").trim();
-    if (!name || !contact) {
-      setInvalid("Name and a phone number or email are required.");
+    const empty = [["name", name], ["contact", contact]].filter(([, v]) => !v).map(([k]) => k);
+    setMissing(empty);
+    if (empty.length) {
+      (form.elements.namedItem(empty[0]) as HTMLInputElement).focus();
       return;
     }
-    setInvalid(null);
     setStatus("sending");
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
+        signal: AbortSignal.timeout(15000),
         body: JSON.stringify({
           access_key: ACCESS_KEY,
           subject: `Commission inquiry from ${name}`,
@@ -48,10 +55,13 @@ export function InquiryForm() {
     }
   }
 
+  const invalidProps = (field: string) =>
+    missing.includes(field) ? { "aria-invalid": true, "aria-describedby": "inquiry-error" } : {};
+
   if (status === "sent") {
     return (
-      <div className="flex flex-col gap-4 py-5 text-center">
-        <div className="font-script text-[40px] text-gold-muted">Thank you, {firstName}.</div>
+      <div ref={thanksRef} tabIndex={-1} className="flex flex-col gap-4 py-5 text-center outline-none">
+        <div className="font-script text-[40px] text-gold-ink">Thank you, {firstName}.</div>
         <div className="font-serif text-[26px] leading-[1.3]">Papa has your note and will be in touch within a day or two.</div>
         <p className="text-[15px] leading-[1.6] text-muted">
           In the meantime, <Link href="/tables" className="border-b border-ink text-ink">look through the tables</Link> or text a photo
@@ -66,10 +76,19 @@ export function InquiryForm() {
 
   return (
     <form onSubmit={submit} noValidate className="flex flex-col gap-[18px]">
-      <div className="mb-1 font-serif text-[26px]">Commission inquiry</div>
+      <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+        <div className="font-serif text-[26px]">Commission inquiry</div>
+        <span className="text-[13px] text-muted">* Required</span>
+      </div>
       <div className={row}>
-        <label className={labelCls}>Name<input name="name" required placeholder="Your name" /></label>
-        <label className={labelCls}>Phone or email<input name="contact" required placeholder="Best way to reach you" /></label>
+        <label className={labelCls}>
+          <span>Name <span aria-hidden="true">*</span></span>
+          <input name="name" required placeholder="Your name" {...invalidProps("name")} />
+        </label>
+        <label className={labelCls}>
+          <span>Phone or email <span aria-hidden="true">*</span></span>
+          <input name="contact" required placeholder="Best way to reach you" {...invalidProps("contact")} />
+        </label>
       </div>
       <div className={row}>
         <label className={labelCls}>
@@ -101,9 +120,13 @@ export function InquiryForm() {
         <textarea name="notes" rows={4} placeholder="Chairs you're matching, finish preferences, delivery town, questions" />
       </label>
       <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
-      {invalid && <div className="text-[13px] text-[#8a3b2e]">{invalid}</div>}
+      {missing.length > 0 && (
+        <div id="inquiry-error" role="alert" className="text-[13px] text-error">
+          Name and a phone number or email are required.
+        </div>
+      )}
       {status === "error" && (
-        <div className="text-[13px] text-[#8a3b2e]">
+        <div role="alert" className="text-[13px] text-error">
           Something went wrong sending this. Call or text {site.phoneDisplay}, or email{" "}
           <a href={site.emailHref} className="border-b border-current">{site.email}</a>.
         </div>
